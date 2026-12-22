@@ -13,10 +13,10 @@ import {
   DEMOGRAPHICS,
   INSEE_REGISTER_SAMPLE,
   CHAPTERS
-} from './data.js?v=6';
-import { renderFanChart } from './fanChart.js?v=6';
+} from './data.js?v=7';
+import { renderFanChart } from './fanChart.js?v=7';
 
-const STORAGE_KEY_OVERRIDES = 'herpson_family_overrides_v3';
+const STORAGE_KEY_OVERRIDES = 'herpson_family_overrides_v4';
 const STORAGE_KEY_NOTES = 'herpson_family_notes_v1';
 
 const state = {
@@ -177,15 +177,19 @@ function renderLegend() {
   legend.innerHTML = `
     <span class="legend-item">
       <span class="legend-swatch" style="background:#DFCEBC;border:1px solid #8B6B4F"></span>
-      <span>Côté paternel · Herpson (confirmé)</span>
+      <span>Paternel · Herpson</span>
+    </span>
+    <span class="legend-item">
+      <span class="legend-swatch" style="background:#EBD3C5;border:1px solid #B2673E"></span>
+      <span>Paternel · Silvestri (Italie)</span>
     </span>
     <span class="legend-item">
       <span class="legend-swatch" style="background:#DED3E8;border:1px solid #7C6C8A"></span>
-      <span>Côté maternel · Nicod (confirmé)</span>
+      <span>Maternel · Nicod</span>
     </span>
     <span class="legend-item">
       <span class="legend-swatch" style="background:#F7F3EC;border:1px dashed #8C857B"></span>
-      <span>Arrière-grands-parents (à identifier)</span>
+      <span>À identifier</span>
     </span>
   `;
 }
@@ -199,7 +203,10 @@ function renderBranchesDirectory() {
     'gp-paternel-herpson',
     'gm-paternelle',
     'gp-maternel-nicod',
-    'gm-maternelle'
+    'gm-maternelle',
+    'roger-herpson',
+    'paulette-herpson',
+    'espedito-silvestri'
   ];
   const confirmedSet = new Set(confirmedIds);
   const confirmedMembers = confirmedIds.map((id) => getPerson(id)).filter(Boolean);
@@ -223,8 +230,8 @@ function renderBranchesDirectory() {
       <div class="branch-group-header">
         <span class="legend-swatch" style="background:#4F745A;width:12px;height:12px"></span>
         <div>
-          <h2>Ma famille confirmée (3 générations · 100 % sûr)</h2>
-          <p class="branch-group-desc">Les 7 personnes directement confirmées : toi (Tom), tes parents (Stéphane &amp; Sandrine) et tes 4 grands-parents (Serge &amp; Monique Herpson, Daniel &amp; Bernadette Nicod).</p>
+          <h2>Ma famille confirmée (4 générations · 10 personnes)</h2>
+          <p class="branch-group-desc">Toi (Tom), tes parents (Stéphane &amp; Sandrine), tes 4 grands-parents (Serge Herpson &amp; Monique Silvestri, Daniel &amp; Bernadette Nicod) et 3 arrière-grands-parents paternels (Roger Herpson, Paulette † juil. 2009 et Espedito Silvestri).</p>
         </div>
       </div>
       <div class="people-grid">
@@ -236,7 +243,7 @@ function renderBranchesDirectory() {
   const disclaimerBox = `
     <div class="bridge-banner" style="margin: 8px 0 24px">
       <div class="bridge-banner-copy">
-        <strong>Important — Pistes d’archives non encore reliées :</strong> les familles ci-dessous existent réellement dans les archives françaises (1676–2026) et portent le nom ultra-rare <em>Herpson / Herpsont</em> (197 naissances en France en 100 ans). <strong>Elles ne sont pas encore prouvées comme tes ancêtres directs</strong> tant qu’on n’a pas trouvé les parents exacts de <strong>Serge Herpson</strong>.
+        <strong>Jonction en cours — Pistes d’archives de l’Aisne (1676–2026) :</strong> la correspondance INSEE unique de <strong>Roger Paul Herpson</strong> (né le 3 juin 1913 à <em>La Fère</em>, en plein cœur du triangle Versigny–Anguilcourt–Fourdrain–Crépy) rapproche fortement ta lignée de cette souche historique. Un dernier acte — l’acte de naissance public de 1913 à La Fère — permettra de souder officiellement les deux arbres jusqu’en 1676.
       </div>
     </div>
   `;

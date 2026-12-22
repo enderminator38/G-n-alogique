@@ -57,6 +57,15 @@ export const BRANCH_META = {
     tint: '#DDD6E6',
     softBg: '#F3F0F7',
     description: 'Lignée de Daniel et Bernadette Nicod — patronyme originaire du Doubs, du Jura et de l’Ain.'
+  },
+  silvestri: {
+    id: 'silvestri',
+    label: 'Lignée Silvestri (Italie · France)',
+    shortLabel: 'Silvestri (Italie)',
+    color: '#B2673E',
+    tint: '#EBD3C5',
+    softBg: '#FAF1EC',
+    description: 'Lignée paternelle de Monique Silvestri (ép. Herpson) et de son père Espedito Silvestri — patronyme d’origine italienne.'
   }
 };
 
@@ -84,18 +93,18 @@ export const DEFAULT_PEOPLE = [
     status: 'verified',
     parents: ['stephane-herpson', 'sandrine-nicod'],
     spouses: [],
-    summary: 'Point central de cette généalogie familiale. Petit-fils de Serge et Monique Herpson côté paternel, et de Daniel et Bernadette Nicod côté maternel. Porteur d’un patronyme extrêmement rare en France (197 naissances recensées entre 1891 et 1990), originaire du Laonnois dans l’Aisne.',
+    summary: 'Point central de cette généalogie familiale. Petit-fils de Serge Herpson et Monique Silvestri côté paternel (arrière-petit-fils de Roger Herpson, Paulette et Espedito Silvestri), et de Daniel et Bernadette Nicod côté maternel. Porteur d’un patronyme extrêmement rare en France (197 naissances recensées entre 1891 et 1990), originaire du Laonnois dans l’Aisne.',
     story: [
       {
         year: '2026',
         title: 'Ouverture de l’enquête familiale',
         place: 'Grenoble, Isère',
-        text: 'Reconstitution généalogique menée à partir des archives publiques françaises (INSEE / MatchID, Geneanet, Généalogie Aisne, Filae) reliant deux grands terroirs : le Laonnois (Aisne) pour la lignée Herpson / Herpsont et la Franche-Comté / Jura pour la lignée Nicod.',
+        text: 'Reconstitution généalogique menée à partir des archives publiques françaises (INSEE / MatchID, Geneanet, Généalogie Aisne, Filae) reliant désormais trois grands terroirs : le Laonnois (Aisne) pour la lignée Herpson / Herpsont, l’Italie pour la lignée Silvestri, et la Franche-Comté / Jura pour la lignée Nicod.',
         source: 'Recherches d’archives publiques & confirmation familiale (décembre 2026)'
       }
     ],
     sources: [
-      { title: 'Confirmation familiale directe', type: 'Famille', detail: 'Tom Herpson, Grenoble (Isère) — parents Stéphane Herpson & Sandrine Nicod.' },
+      { title: 'Confirmation familiale directe', type: 'Famille', detail: 'Tom Herpson, Grenoble (Isère) — parents Stéphane Herpson & Sandrine Nicod ; 4 générations confirmées.' },
       { title: 'Répartition patronymique HERPSON (Filae / RNIPP INSEE)', type: 'Statistique INSEE', detail: '197 naissances en France entre 1891 et 1990, 49 513e rang national.', url: 'https://www.filae.com/nom-de-famille/HERPSON.html' }
     ]
   },
@@ -118,13 +127,13 @@ export const DEFAULT_PEOPLE = [
     status: 'verified',
     parents: ['gp-paternel-herpson', 'gm-paternelle'],
     spouses: ['sandrine-nicod'],
-    summary: 'Stéphane Christophe Charles Herpson, fils de Serge et Monique Herpson et père de Tom Herpson. Implanté à Meylan dans l’agglomération grenobloise.',
+    summary: 'Stéphane Christophe Charles Herpson, fils de Serge Herpson et Monique Silvestri et père de Tom Herpson. Implanté à Meylan dans l’agglomération grenobloise.',
     story: [
       {
         year: '1977',
         title: 'Naissance',
         place: 'France',
-        text: 'Né en novembre 1977 (prénoms d’état civil : Stéphane, Christophe, Charles), fils de Serge Herpson et Monique Herpson.',
+        text: 'Né en novembre 1977 (prénoms d’état civil : Stéphane, Christophe, Charles), fils de Serge Herpson et Monique Silvestri (ép. Herpson).',
         source: 'Confirmation familiale & BODACC / RCS Grenoble'
       },
       {
@@ -194,52 +203,54 @@ export const DEFAULT_PEOPLE = [
     deathPlace: null,
     occupation: 'Grand-père paternel de Tom',
     status: 'verified',
-    parents: [],
+    parents: ['roger-herpson', 'paulette-herpson'],
     spouses: ['gm-paternelle'],
-    summary: 'Grand-père paternel de Tom Herpson, époux de Monique Herpson et père de Stéphane Herpson. Ses propres parents ne sont pas encore reliés : il manque son année et sa commune de naissance pour savoir à quelle branche Herpson (Aisne, Nord, Alpes…) il se rattache avec certitude.',
+    summary: 'Grand-père paternel de Tom Herpson, fils de Roger Herpson et Paulette (décédée en juillet 2009), époux de Monique Silvestri et père de Stéphane Herpson. L’identification de son père Roger Herpson ouvre une piste INSEE unique vers La Fère (Aisne) en 1913.',
     story: [
       {
         year: 'XXe siècle',
         title: 'Transmission du patronyme Herpson',
         place: 'France',
-        text: 'Époux de Monique Herpson et père de Stéphane Herpson (né en novembre 1977). Sa date et sa commune de naissance permettront de confirmer définitivement la jonction avec ses propres parents dans les archives publiques de l’Aisne ou du Nord.',
-        source: 'Confirmation familiale (Tom Herpson)'
+        text: 'Fils de Roger Herpson et de Paulette († juillet 2009), époux de Monique Silvestri et père de Stéphane Herpson (né en novembre 1977). Si son père est bien Roger Paul Herpson (né le 3 juin 1913 à La Fère, Aisne, et décédé en 1978 à Vincennes), sa lignée plonge directement au cœur du berceau historique laonnois.',
+        source: 'Confirmation familiale (Tom Herpson) & recoupement INSEE'
       }
     ],
     sources: [
-      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Grand-père paternel : Serge Herpson, époux de Monique Herpson.' },
-      { title: 'Fichier INSEE MatchID — 82 décès HERPSON', type: 'Archive INSEE', detail: 'Berceau historique principal dans l’Aisne (Fourdrain, Crépy, Versigny, Anguilcourt-le-Sart, Laon).' }
+      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Grand-père paternel : Serge Herpson, fils de Roger Herpson et Paulette († juillet 2009), époux de Monique Silvestri.' },
+      { title: 'Piste INSEE unique — Roger Paul HERPSON', type: 'Archive INSEE', detail: 'Seul Roger Herpson dans les 82 actes INSEE français : né le 03/06/1913 à La Fère (02), décédé le 11/12/1978 à Vincennes (94).', url: 'https://www.acte-deces.fr/recherche-deces-famille-herpson' }
     ]
   },
   {
     id: 'gm-paternelle',
     sosa: 5,
     generation: 3,
-    branch: 'crepy',
+    branch: 'silvestri',
     firstName: 'Monique',
-    lastName: 'Herpson',
+    lastName: 'Silvestri (ép. Herpson)',
     sex: 'F',
     birthYear: null,
     birthDate: 'Génération grands-parents',
-    birthPlace: 'Nom de jeune fille & commune à préciser',
+    birthPlace: 'Commune de naissance à préciser',
     deathDate: null,
     deathPlace: null,
     occupation: 'Grand-mère paternelle de Tom',
     status: 'verified',
-    parents: [],
+    parents: ['espedito-silvestri'],
     spouses: ['gp-paternel-herpson'],
-    summary: 'Grand-mère paternelle de Tom Herpson, épouse de Serge Herpson et mère de Stéphane Herpson. Tu peux ajouter son nom de jeune fille et sa commune d’origine dans « Ma lignée » pour ouvrir toute sa branche familiale.',
+    summary: 'Grand-mère paternelle de Tom Herpson, fille d’Espedito Silvestri, épouse de Serge Herpson et mère de Stéphane Herpson. Son patronyme de naissance, Silvestri, ouvre une branche d’origine italienne dans la généalogie familiale.',
     story: [
       {
         year: 'XXe siècle',
-        title: 'Foyer Serge & Monique Herpson',
+        title: 'Foyer Serge Herpson & Monique Silvestri',
         place: 'France',
-        text: 'Mère de Stéphane Herpson et grand-mère paternelle de Tom.',
-        source: 'Confirmation familiale (Tom Herpson)'
+        text: 'Fille d’Espedito Silvestri, épouse de Serge Herpson et mère de Stéphane Herpson. Son nom de naissance rattache l’arbre à la grande famille patronymique italienne des Silvestri (958 naissances recensées en France entre 1891 et 1990).',
+        source: 'Confirmation familiale (Tom Herpson) & Filae / RNIPP',
+        artifactId: 'art-origine-silvestri'
       }
     ],
     sources: [
-      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Grand-mère paternelle : Monique Herpson (épouse de Serge Herpson).' }
+      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Grand-mère paternelle : Monique Silvestri (ép. Herpson), fille d’Espedito Silvestri.' },
+      { title: 'Étude patronymique SILVESTRI — Filae & INSEE', type: 'Statistique INSEE', detail: '958 naissances en France (1891–1990), 435 décès INSEE (1970–2026) dont 11 en Isère.', url: 'https://www.acte-deces.fr/recherche-deces-famille-silvestri' }
     ]
   },
   {
@@ -307,10 +318,125 @@ export const DEFAULT_PEOPLE = [
     ]
   },
 
-  // === SOUCHE HISTORIQUE FOURDRAIN / CRÉPY-EN-LAONNOIS (Générations 4 à 8 dans l'éventail) ===
+  // === GÉNÉRATION 4 (Arrière-grands-parents paternels — confirmés par Tom) ===
+  {
+    id: 'roger-herpson',
+    sosa: 8,
+    generation: 4,
+    branch: 'crepy',
+    firstName: 'Roger',
+    lastName: 'Herpson',
+    sex: 'M',
+    birthYear: 1913,
+    birthDate: '3 juin 1913 (piste INSEE unique)',
+    birthPlace: 'La Fère, Aisne (02304) · à confirmer',
+    deathDate: '11 décembre 1978 (à confirmer)',
+    deathPlace: 'Vincennes, Val-de-Marne (94080)',
+    occupation: 'Arrière-grand-père paternel de Tom',
+    status: 'verified',
+    parents: [],
+    spouses: ['paulette-herpson'],
+    summary: 'Arrière-grand-père paternel de Tom Herpson, père de Serge Herpson et époux de Paulette († juillet 2009). Dans l’intégralité des 82 actes de décès INSEE du nom HERPSON en France (1970–2026), un seul homme porte le prénom principal Roger : Roger Paul HERPSON, né le 3 juin 1913 à La Fère (Aisne) et décédé le 11 décembre 1978 à Vincennes (Val-de-Marne) à 65 ans (acte n°421).',
+    story: [
+      {
+        year: '1913',
+        title: 'Piste INSEE unique : naissance à La Fère (Aisne)',
+        place: 'La Fère, Aisne (02)',
+        text: 'Roger Paul HERPSON naît le 3 juin 1913 à La Fère, en plein cœur du triangle historique des Herpson : à seulement 5 km de Versigny, 7 km d’Anguilcourt-le-Sart, 10 km de Fourdrain et 12 km de Crépy-en-Laonnois. Son acte de naissance ayant plus de 100 ans, il est librement consultable aux Archives départementales de l’Aisne ou en mairie de La Fère : il donnera le nom exact de ses parents et soudera directement l’arbre personnel à la souche de 1676.',
+        source: 'Fichier des décès INSEE (MatchID) — piste unique à confirmer avec la famille',
+        artifactId: 'art-roger-insee-1978'
+      },
+      {
+        year: '1934',
+        title: 'Indice collatéral : Claude Roger Paul Herpson à Travecy (02)',
+        place: 'Travecy, Aisne (à 2 km de La Fère)',
+        text: 'Le fichier INSEE recense aussi Claude Roger Paul HERPSON, né le 2 février 1934 à Travecy (commune limitrophe de La Fère) et décédé le 28 novembre 1990 à Rouen (76) à 56 ans. Il porte les deux mêmes prénoms « Roger Paul » : possible fils aîné ou neveu de Roger Paul Herpson.',
+        source: 'Fichier des décès INSEE (MatchID)',
+        artifactId: 'art-roger-insee-1978'
+      },
+      {
+        year: '1978',
+        title: 'Décès à Vincennes (Val-de-Marne)',
+        place: 'Vincennes, Val-de-Marne (94)',
+        text: 'Roger Paul HERPSON décède le 11 décembre 1978 à Vincennes à l’âge de 65 ans (acte d’état civil n°421). À confirmer avec la famille pour savoir si Roger Herpson a bien vécu en région parisienne et est décédé fin 1978.',
+        source: 'Fichier des décès INSEE — Acte n°421 (Vincennes)',
+        artifactId: 'art-roger-insee-1978'
+      }
+    ],
+    sources: [
+      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Arrière-grand-père paternel : Roger Herpson, époux de Paulette († juillet 2009) et père de Serge Herpson.' },
+      { title: 'Fichier des décès INSEE (1970–2026) — Correspondance unique', type: 'Archive INSEE', detail: 'HERPSON Roger Paul — né 03/06/1913 La Fère (02304), décédé 11/12/1978 Vincennes (94080), 65 ans, acte n°421.', url: 'https://www.acte-deces.fr/recherche-deces-famille-herpson' }
+    ]
+  },
+  {
+    id: 'paulette-herpson',
+    sosa: 9,
+    generation: 4,
+    branch: 'crepy',
+    firstName: 'Paulette',
+    lastName: '(ép. Herpson)',
+    sex: 'F',
+    birthYear: null,
+    birthDate: 'Nom de jeune fille à préciser',
+    birthPlace: 'Commune à préciser',
+    deathDate: 'Juillet 2009',
+    deathPlace: 'Commune de décès à préciser',
+    occupation: 'Arrière-grand-mère paternelle de Tom',
+    status: 'verified',
+    parents: [],
+    spouses: ['roger-herpson'],
+    summary: 'Arrière-grand-mère paternelle de Tom Herpson, épouse de Roger Herpson et mère de Serge Herpson, décédée en juillet 2009. Comme le fichier national des décès de l’INSEE classe les femmes mariées exclusivement sous leur nom de jeune fille, il suffit de connaître son nom de naissance (ou la ville de son décès en juillet 2009) pour retrouver instantanément son acte complet et sa date de naissance.',
+    story: [
+      {
+        year: 'Juillet 2009',
+        title: 'Décès en juillet 2009',
+        place: 'France (commune à préciser)',
+        text: 'Décédée en juillet 2009. Aucune femme née « Herpson » ne figure dans les décès INSEE de juillet 2009 — ce qui confirme qu’elle est enregistrée sous son patronyme de naissance. Dès que son nom de jeune fille ou sa commune de décès sera connu, son acte INSEE sera identifié en quelques secondes.',
+        source: 'Confirmation familiale (Tom Herpson) & vérification INSEE'
+      }
+    ],
+    sources: [
+      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Arrière-grand-mère paternelle : Paulette (ép. Roger Herpson), mère de Serge Herpson, décédée en juillet 2009.' },
+      { title: 'Vérification fichier INSEE (juillet 2009)', type: 'Archive INSEE', detail: 'Indexation INSEE exclusivement sous le nom de naissance pour les femmes mariées.' }
+    ]
+  },
+  {
+    id: 'espedito-silvestri',
+    sosa: 10,
+    generation: 4,
+    branch: 'silvestri',
+    firstName: 'Espedito',
+    lastName: 'Silvestri',
+    sex: 'M',
+    birthYear: null,
+    birthDate: 'XXe siècle (dates à préciser)',
+    birthPlace: 'Origine italienne (commune à préciser)',
+    deathDate: null,
+    deathPlace: null,
+    occupation: 'Arrière-grand-père paternel de Tom (père de Monique)',
+    status: 'verified',
+    parents: [],
+    spouses: [],
+    summary: 'Arrière-grand-père paternel de Tom Herpson et père de Monique Silvestri (ép. Herpson). Le prénom italien Espedito (en référence à Sant’Espedito, particulièrement répandu en Italie du Sud / Campanie) associé au patronyme Silvestri témoigne de racines familiales italiennes. Absent du fichier français INSEE des décès (1970–2026) sous la graphie « Espedito », il est probablement décédé avant 1970, en Italie, ou déclaré sous une forme francisée à l’état civil.',
+    story: [
+      {
+        year: 'Origine italienne',
+        title: 'Patronyme Silvestri & prénom Espedito',
+        place: 'Italie → France',
+        text: 'Le nom Silvestri (du latin silvester, « habitant de la forêt ») est l’un des grands noms classiques d’Italie et de Corse. En France, le RNIPP recense 958 naissances Silvestri entre 1891 et 1990 dans 62 départements, et le fichier INSEE compte 435 décès (dont 11 en Isère, 8 dans le Val-de-Marne et 2 familles à Crépy dans l’Aisne). La commune ou la région italienne d’Espedito permettra d’ouvrir les registres numérisés d’Antenati (archives nationales italiennes).',
+        source: 'Confirmation familiale (Tom Herpson), Filae / RNIPP & INSEE MatchID',
+        artifactId: 'art-origine-silvestri'
+      }
+    ],
+    sources: [
+      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Arrière-grand-père paternel (côté Monique) : Espedito Silvestri.' },
+      { title: 'Fichier INSEE & Filae — Patronyme SILVESTRI', type: 'Archive INSEE', detail: '958 naissances en France (1891–1990), 435 décès INSEE (1970–2026). Aucun décès français sous le prénom Espedito après 1970.', url: 'https://www.acte-deces.fr/recherche-deces-famille-silvestri' }
+    ]
+  },
+
+  // === SOUCHE HISTORIQUE FOURDRAIN / CRÉPY-EN-LAONNOIS (Pistes d'archives 1676–2022) ===
   {
     id: 'rene-raymond-herpson',
-    sosa: 8,
     generation: 4,
     branch: 'crepy',
     firstName: 'René Raymond',
@@ -358,7 +484,6 @@ export const DEFAULT_PEOPLE = [
   },
   {
     id: 'eugenie-petit',
-    sosa: 9,
     generation: 4,
     branch: 'crepy',
     firstName: 'Eugénie Adèle',
@@ -1753,7 +1878,7 @@ export const ARTIFACTS = [
       },
       {
         highlightId: 'a3',
-        text: 'Les grands-parents paternels Serge et Monique Herpson sont désormais identifiés ; l’ajout de leur commune de naissance permettra de souder définitivement le dernier maillon vers l’Aisne ou le Nord.'
+        text: 'Les grands-parents paternels Serge Herpson et Monique Silvestri, ainsi que leurs parents Roger Herpson, Paulette († juillet 2009) et Espedito Silvestri, sont désormais intégrés dans l’arbre personnel.'
       }
     ]
   },
@@ -1796,6 +1921,90 @@ export const ARTIFACTS = [
       {
         highlightId: 'n5',
         text: 'La commune et la date de naissance de Daniel Nicod permettront d’ouvrir immédiatement plusieurs siècles d’archives numérisées en ligne dans le Doubs, le Jura ou l’Ain.'
+      }
+    ]
+  },
+  {
+    id: 'art-roger-insee-1978',
+    title: 'Acte INSEE unique : Roger Paul HERPSON (La Fère 1913 – Vincennes 1978)',
+    shortTitle: 'INSEE · Roger Paul HERPSON',
+    year: 1978,
+    dateDisplay: '1913 – 1978',
+    place: 'La Fère (Aisne 02) → Vincennes (Val-de-Marne 94)',
+    category: 'Registre INSEE',
+    archiveRef: 'INSEE / MatchID — Acte de décès n°421 (Vincennes, 11/12/1978)',
+    externalUrl: 'https://www.acte-deces.fr/recherche-deces-famille-herpson',
+    branch: 'crepy',
+    peopleIds: ['roger-herpson', 'gp-paternel-herpson'],
+    stamp: 'INSEE MATCHID · ACTE N°421 · VINCENNES (94)',
+    manuscriptHeader: 'Seule correspondance « Roger HERPSON » dans les 82 actes INSEE français (1970–2026)',
+    manuscriptLines: [
+      { id: 'r1', text: 'Nom & prénoms : HERPSON Roger Paul (sexe masculin)' },
+      { id: 'r2', text: 'Naissance : 3 juin 1913 à La Fère, Aisne (code INSEE 02304)' },
+      { id: 'r3', text: 'Décès : 11 décembre 1978 à Vincennes, Val-de-Marne (94080), âgé de 65 ans — Acte n°421' },
+      { id: 'r4', text: 'Proximité géographique : La Fère est à 5 km de Versigny, 7 km d’Anguilcourt-le-Sart, 10 km de Fourdrain et 12 km de Crépy' },
+      { id: 'r5', text: 'Indice collatéral : HERPSON Claude Roger Paul, né le 02/02/1934 à Travecy (02, à 2 km de La Fère), décédé le 28/11/1990 à Rouen (76)' }
+    ],
+    extractedFields: [
+      { label: 'Identité INSEE', value: 'Roger Paul HERPSON', highlightId: 'r1' },
+      { label: 'Naissance', value: '3 juin 1913 · La Fère (Aisne, 02)', highlightId: 'r2' },
+      { label: 'Décès', value: '11 déc. 1978 · Vincennes (94) · 65 ans', highlightId: 'r3' },
+      { label: 'Lien vers 1676', value: 'Acte de naissance 1913 public (> 100 ans) à La Fère', highlightId: 'r4' }
+    ],
+    modernText: [
+      {
+        highlightId: 'r1',
+        text: 'Parmi les 82 actes officiels de décès du patronyme HERPSON enregistrés en France depuis 1970, un seul homme porte le prénom usuel Roger : Roger Paul HERPSON.'
+      },
+      {
+        highlightId: 'r2',
+        text: 'Sa naissance à La Fère (Aisne) le 3 juin 1913 situe directement cette lignée au cœur du triangle historique Versigny – Anguilcourt-le-Sart – Fourdrain – Crépy-en-Laonnois.'
+      },
+      {
+        highlightId: 'r4',
+        text: 'Une fois confirmé par la famille qu’il s’agit bien de l’époux de Paulette († juillet 2009), une simple lecture de son acte de naissance public de 1913 à La Fère donnera le nom de ses parents et soudera tout l’arbre personnel jusqu’à 1676.'
+      }
+    ]
+  },
+  {
+    id: 'art-origine-silvestri',
+    title: 'Origine et présence du patronyme SILVESTRI & prénom Espedito',
+    shortTitle: 'Étude patronymique · SILVESTRI',
+    year: 1990,
+    dateDisplay: 'XIXe – XXIe s.',
+    place: 'Italie → France (Isère 38, Val-de-Marne 94, Aisne 02)',
+    category: 'Registre INSEE',
+    archiveRef: 'RNIPP INSEE / Filae & Fichier des décès MatchID (435 actes)',
+    externalUrl: 'https://www.acte-deces.fr/recherche-deces-famille-silvestri',
+    branch: 'silvestri',
+    peopleIds: ['espedito-silvestri', 'gm-paternelle'],
+    stamp: 'ITALIE · RNIPP · INSEE · SILVESTRI',
+    manuscriptHeader: 'Lignée italienne de Monique Silvestri (ép. Herpson) et Espedito Silvestri',
+    manuscriptLines: [
+      { id: 's1', text: 'Patronyme SILVESTRI : nom italien et corse issu du latin Silvester (« habitant de la forêt »)' },
+      { id: 's2', text: 'Prénom Espedito : forme italienne de Saint Expédit (Sant’Espedito), répandu notamment en Italie du Sud (Campanie)' },
+      { id: 's3', text: 'Présence en France (RNIPP 1891–1990) : 958 naissances dans 62 départements (9 473e rang national)' },
+      { id: 's4', text: 'Fichier des décès INSEE (1970–2026) : 435 décès SILVESTRI (dont 11 en Isère, 8 en Val-de-Marne et 2 à Crépy dans l’Aisne)' },
+      { id: 's5', text: 'Aucun décès français sous le prénom Espedito après 1970 → décès probable avant 1970, en Italie, ou prénom francisé' }
+    ],
+    extractedFields: [
+      { label: 'Étymologie', value: 'Latin Silvester (« de la forêt ») · Italie', highlightId: 's1' },
+      { label: 'Prénom Espedito', value: 'Sant’Espedito (Italie, surtout Sud / Campanie)', highlightId: 's2' },
+      { label: 'Naissances France', value: '958 (1891–1990) · 435 décès INSEE', highlightId: 's3' },
+      { label: 'Prochaine étape', value: 'Commune italienne → registres Antenati en ligne', highlightId: 's5' }
+    ],
+    modernText: [
+      {
+        highlightId: 's1',
+        text: 'Le nom Silvestri ouvre une troisième grande racine géographique dans l’arbre de Tom : l’Italie, aux côtés de la Picardie (Herpson) et de la Franche-Comté (Nicod).'
+      },
+      {
+        highlightId: 's2',
+        text: 'Le prénom Espedito est un marqueur culturel très fort d’origine italienne. Son absence du fichier INSEE français des décès (qui commence en 1970) indique soit un décès antérieur à 1970, soit un décès survenu en Italie, soit une francisation sur les registres français.'
+      },
+      {
+        highlightId: 's5',
+        text: 'Dès que la région ou la commune italienne d’origine d’Espedito Silvestri sera connue, le portail public italien Antenati (Archivi di Stato) permettra de remonter ses actes civils du XIXe siècle.'
       }
     ]
   }
@@ -1990,6 +2199,19 @@ export const TIMELINE_EVENTS = [
     source: 'INSEE MatchID'
   },
   {
+    id: 'ev-1913-roger',
+    year: 1913,
+    dateDisplay: '3 juin 1913',
+    title: 'Piste INSEE unique : naissance de Roger Paul Herpson à La Fère',
+    place: 'La Fère, Aisne (02)',
+    type: 'story',
+    branch: 'crepy',
+    summary: 'Seul « Roger Herpson » recensé dans tout le fichier officiel français de l’INSEE (1970–2026) : né le 3 juin 1913 à La Fère, au cœur du triangle historique Versigny–Anguilcourt–Fourdrain–Crépy. Son acte de naissance (> 100 ans) est public.',
+    peopleIds: ['roger-herpson', 'gp-paternel-herpson'],
+    artifactId: 'art-roger-insee-1978',
+    source: 'Fichier des décès INSEE (MatchID) — piste à confirmer'
+  },
+  {
     id: 'ev-1914',
     year: 1914,
     dateDisplay: '1914 – 1918',
@@ -2047,9 +2269,34 @@ export const TIMELINE_EVENTS = [
     place: 'Foyer contemporain (Meylan, Isère)',
     type: 'story',
     branch: 'grenoble',
-    summary: 'Stéphane Herpson (fils de Serge et Monique Herpson, né en novembre 1977) et Sandrine Nicod (fille de Daniel et Bernadette Nicod, née en décembre 1979), parents de Tom Herpson.',
+    summary: 'Stéphane Herpson (fils de Serge Herpson et Monique Silvestri, né en novembre 1977) et Sandrine Nicod (fille de Daniel et Bernadette Nicod, née en décembre 1979), parents de Tom Herpson.',
     peopleIds: ['stephane-herpson', 'sandrine-nicod', 'gp-paternel-herpson', 'gm-paternelle', 'gp-maternel-nicod', 'gm-maternelle'],
     source: 'Confirmation familiale & RCS Grenoble'
+  },
+  {
+    id: 'ev-1978-roger',
+    year: 1978,
+    dateDisplay: '11 décembre 1978',
+    title: 'Décès de Roger Paul Herpson à Vincennes (piste INSEE unique)',
+    place: 'Vincennes, Val-de-Marne (94)',
+    type: 'vital',
+    branch: 'crepy',
+    summary: 'Acte de décès INSEE n°421 à Vincennes (Val-de-Marne) à l’âge de 65 ans — unique porteur du prénom Roger parmi les 82 actes Herpson recensés en France depuis 1970.',
+    peopleIds: ['roger-herpson'],
+    artifactId: 'art-roger-insee-1978',
+    source: 'INSEE MatchID (Acte n°421)'
+  },
+  {
+    id: 'ev-2009-paulette',
+    year: 2009,
+    dateDisplay: 'Juillet 2009',
+    title: 'Disparition de Paulette (ép. Herpson)',
+    place: 'France',
+    type: 'vital',
+    branch: 'crepy',
+    summary: 'Mère de Serge Herpson et arrière-grand-mère paternelle de Tom. Son nom de jeune fille permettra de retrouver instantanément son acte officiel INSEE de juillet 2009.',
+    peopleIds: ['paulette-herpson', 'gp-paternel-herpson'],
+    source: 'Confirmation familiale (Tom Herpson)'
   },
   {
     id: 'ev-2018',
@@ -2081,14 +2328,14 @@ export const TIMELINE_EVENTS = [
     id: 'ev-2026',
     year: 2026,
     dateDisplay: 'Décembre 2026',
-    title: 'L’atlas familial Herpson–Nicod prend vie à Grenoble',
+    title: 'L’atlas familial Herpson · Silvestri · Nicod prend vie à Grenoble',
     place: 'Grenoble, Isère',
     type: 'story',
     branch: 'grenoble',
-    summary: 'Compilation des archives publiques (1676–2026) et intégration des grands-parents Serge & Monique Herpson et Daniel & Bernadette Nicod dans cet atlas familial interactif pour Tom Herpson.',
-    peopleIds: ['tom-herpson', 'stephane-herpson', 'sandrine-nicod'],
-    artifactId: 'art-insee-crepy',
-    source: 'Atlas familial Herpson–Nicod'
+    summary: 'Compilation des archives publiques (1676–2026) et intégration de 4 générations confirmées pour Tom Herpson : parents, 4 grands-parents et 3 arrière-grands-parents paternels (Roger Herpson, Paulette et Espedito Silvestri).',
+    peopleIds: ['tom-herpson', 'stephane-herpson', 'sandrine-nicod', 'roger-herpson', 'paulette-herpson', 'espedito-silvestri'],
+    artifactId: 'art-roger-insee-1978',
+    source: 'Atlas familial Herpson · Silvestri · Nicod'
   }
 ];
 
@@ -2105,9 +2352,22 @@ export const PLACES = [
     span: '2013 – 2026',
     branch: 'grenoble',
     count: 3,
-    description: 'Seul foyer géographiquement confirmé à ce stade : Tom Herpson (Grenoble) et ses parents Stéphane Herpson et Sandrine Nicod (Meylan). Les communes de naissance de leurs parents (Serge & Monique Herpson, Daniel & Bernadette Nicod) ne sont pas encore renseignées.',
+    description: 'Foyer contemporain confirmé : Tom Herpson (Grenoble) et ses parents Stéphane Herpson et Sandrine Nicod (Meylan). Côté Silvestri, le fichier INSEE recense aussi 11 décès en Isère depuis 1970.',
     peopleIds: ['tom-herpson', 'stephane-herpson', 'sandrine-nicod'],
-    artifactIds: ['art-migration-alpes', 'art-origine-nicod']
+    artifactIds: ['art-migration-alpes', 'art-origine-nicod', 'art-origine-silvestri']
+  },
+  {
+    id: 'la-fere',
+    name: 'La Fère (Piste unique · Roger Paul Herpson)',
+    region: 'Aisne (02304) · Hauts-de-France',
+    lat: 49.6619,
+    lng: 3.3653,
+    span: '1787 – 1913',
+    branch: 'crepy',
+    count: 24,
+    description: 'Lieu de naissance le 3 juin 1913 de Roger Paul HERPSON — unique porteur du prénom Roger dans tout le fichier officiel français de l’INSEE (1970–2026). À 5 km de Versigny, 7 km d’Anguilcourt-le-Sart et 10 km de Fourdrain ; également siège de l’étude notariale de Me Ancelet (1787–1789).',
+    peopleIds: ['roger-herpson', 'marie-catherine-herpson'],
+    artifactIds: ['art-roger-insee-1978', 'art-notaire-1789']
   },
   {
     id: 'jura-nicod',
@@ -2131,7 +2391,7 @@ export const PLACES = [
     span: '1715 – 1920',
     branch: 'anguilcourt',
     count: 191,
-    description: 'Cœur historique d’archives de la souche HERBESSON / HERPSONT. Village bâti à l’angle d’une colline, incendié en 1636, où des générations de Herpsont ont travaillé comme cultivateurs, liniers, chanvriers et tailleurs d’habits (lien direct avec Serge Herpson non encore prouvé).',
+    description: 'Cœur historique d’archives de la souche HERBESSON / HERPSONT, à 7 km de La Fère. Village bâti à l’angle d’une colline, incendié en 1636, où des générations de Herpsont ont travaillé comme cultivateurs, liniers, chanvriers et tailleurs d’habits.',
     peopleIds: ['jacques-herbesson', 'nicolas-louis-herpson', 'marie-magdeleine-robin', 'jean-jacques-louis-herpsont', 'jean-francois-herpsont', 'jean-louis-montain-herpsont', 'louis-victor-constantin-herpsont', 'francois-joseph-napoleon-herpsont'],
     artifactIds: ['art-mariage-1766', 'art-metiers-lin']
   },
@@ -2144,7 +2404,7 @@ export const PLACES = [
     span: '1740 – 2022',
     branch: 'crepy',
     count: 83,
-    description: 'Principale souche d’archives du nom HERPSON dans l’Aisne (Nicolas Louis 1740, Léon Éloi 1869, famille de René Raymond, Andrée Paule et Marc Henri Herpson). Piste patronymique majeure, non encore reliée par acte à Serge Herpson.',
+    description: 'Principale souche d’archives du nom HERPSON dans l’Aisne (Nicolas Louis 1740, Léon Éloi 1869, famille de René Raymond, Andrée Paule et Marc Henri Herpson), à 12 km de La Fère. Fait notable : le cimetière et l’état civil de Crépy comptent aussi deux familles Silvestri (1922–2016).',
     peopleIds: ['nicolas-herpsont', 'nicolas-louis-herpson', 'ernest-alfred-herpson', 'leon-eloi-herpson', 'palmyre-cordevant', 'rene-raymond-herpson', 'etienne-emile-herpson', 'andree-paule-herpson', 'marc-henri-herpson'],
     artifactIds: ['art-cimetiere-crepy', 'art-insee-crepy']
   },
@@ -2170,7 +2430,7 @@ export const PLACES = [
     span: '1750 – 1989',
     branch: 'crepy',
     count: 215,
-    description: 'Première commune de France en nombre de mentions généalogiques pour le nom HERPSON (215 occurrences sur Geneanet, 64 actes Filae). À mi-chemin entre Fourdrain et Anguilcourt-le-Sart.',
+    description: 'Première commune de France en nombre de mentions généalogiques pour le nom HERPSON (215 occurrences sur Geneanet, 64 actes Filae). À 5 km de La Fère, à mi-chemin entre Fourdrain et Anguilcourt-le-Sart.',
     peopleIds: ['jean-herpson-1676'],
     artifactIds: ['art-insee-crepy']
   },
@@ -2189,8 +2449,8 @@ export const PLACES = [
   },
   {
     id: 'noyales',
-    name: 'Noyales & La Fère',
-    region: 'Aisne (02563 / 02304)',
+    name: 'Noyales (Moulin 1787–1789)',
+    region: 'Aisne (02563)',
     lat: 49.8981,
     lng: 3.5567,
     span: '1787 – 1789',
@@ -2254,16 +2514,16 @@ export const PLACES = [
   },
   {
     id: 'paris',
-    name: 'Paris, Meudon & Lizy-sur-Ourcq',
+    name: 'Paris, Vincennes & Meudon',
     region: 'Île-de-France (75, 77, 92, 94)',
-    lat: 48.8566,
-    lng: 2.3522,
+    lat: 48.847,
+    lng: 2.439,
     span: '1920 – 2026',
     branch: 'nord',
-    count: 36,
-    description: 'Deuxième grand pôle de diffusion au XXe siècle : 18 actes HERPSON (Paris, Meudon, Créteil, Villecresnes) et 18 actes HERPSONT (notamment à Lizy-sur-Ourcq et Meaux en Seine-et-Marne).',
-    peopleIds: ['marc-henri-herpson'],
-    artifactIds: ['art-insee-crepy']
+    count: 37,
+    description: 'Deuxième grand pôle de diffusion au XXe siècle : Vincennes (décès de Roger Paul Herpson le 11/12/1978, acte n°421), Paris, Meudon, Créteil, Villecresnes, ainsi que 8 décès Silvestri dans le Val-de-Marne.',
+    peopleIds: ['roger-herpson', 'marc-henri-herpson'],
+    artifactIds: ['art-roger-insee-1978', 'art-insee-crepy']
   }
 ];
 
@@ -2296,6 +2556,8 @@ export const DEMOGRAPHICS = {
  * Extrait consultable du registre INSEE MatchID (sélection représentative des 125 actes réels)
  */
 export const INSEE_REGISTER_SAMPLE = [
+  { name: 'HERPSON Roger Paul ★', birth: '03/06/1913 · La Fère (02)', death: '11/12/1978 · Vincennes (94)', age: 65, dept: '94' },
+  { name: 'HERPSON Claude Roger Paul', birth: '02/02/1934 · Travecy (02)', death: '28/11/1990 · Rouen (76)', age: 56, dept: '76' },
   { name: 'HERPSON Marc Léon', birth: '08/06/1898 · Fourdrain (02)', death: '17/11/1995 · Laon (02)', age: 97, dept: '02' },
   { name: 'HERPSON Étienne Émile', birth: '12/02/1902 · Fourdrain (02)', death: '27/05/1991 · Laon (02)', age: 89, dept: '02' },
   { name: 'HERPSON René Raymond', birth: '24/10/1907 · Fourdrain (02)', death: '23/08/1981 · Crépy (02)', age: 73, dept: '02' },
@@ -2365,26 +2627,27 @@ export const CHAPTERS = [
   },
   {
     number: 4,
-    eyebrow: 'Herpson · Chapitre 4 · 1920 – 2026',
-    title: 'L’essaimage vers le Nord, Paris et les Alpes',
-    period: '1920 – 2026',
+    eyebrow: 'Herpson · Chapitre 4 · 1913 – 2026',
+    title: 'De La Fère à Vincennes, du Nord aux Alpes',
+    period: '1913 – 2026',
     lead: 'Comment un nom né sur les collines de l’Aisne finit-il par apparaître au pied des massifs de Belledonne et de la Chartreuse, à Grenoble ?',
     paragraphs: [
-      'Au fil du XXe siècle, le nom Herpson franchit progressivement les frontières du Laonnois. Une première branche — issue d’Émile Herpson, né à Achery en 1907 — s’installe à Saint-Amand-les-Eaux (Nord) dès 1932 et donne naissance à une grande fratrie. Une autre prend racine dans le bassin minier du Pas-de-Calais (Montigny-en-Gohelle, Hénin-Beaumont). Une troisième rejoint Paris, Meudon, Créteil et la vallée de l’Ourcq (Lizy-sur-Ourcq).',
-      'Vers le sud-est, la présence reste rarissime : zéro décès enregistré en Isère depuis 1970, mais deux jalons marquants en Haute-Savoie, avec Gérard Georges Herpson (né à Laon en 1927, décédé à Sallanches en 2018 à 91 ans) et Andrée Julienne Herpson (née à Arras en 1930, décédée à Annecy en 2020 à 90 ans).',
-      'Aujourd’hui, la lignée de Serge et Monique Herpson rejoint celle de Daniel et Bernadette Nicod à Meylan et Grenoble, avec Stéphane Herpson, Sandrine Nicod et Tom Herpson.'
+      'Au fil du XXe siècle, le nom Herpson franchit progressivement les frontières du Laonnois. Une première branche — issue d’Émile Herpson, né à Achery en 1907 — s’installe à Saint-Amand-les-Eaux (Nord) dès 1932. Une autre prend racine dans le bassin minier du Pas-de-Calais (Montigny-en-Gohelle, Hénin-Beaumont). Une troisième rejoint Paris, Vincennes, Meudon, Créteil et la vallée de l’Ourcq.',
+      'C’est précisément sur cet axe Aisne → Val-de-Marne qu’apparaît la correspondance INSEE unique pour l’arrière-grand-père paternel de Tom : Roger Paul HERPSON, né le 3 juin 1913 à La Fère (Aisne, à 5 km de Versigny et 7 km d’Anguilcourt-le-Sart) et décédé le 11 décembre 1978 à Vincennes (94) à 65 ans.',
+      'Aujourd’hui, la lignée de Serge Herpson et Monique Silvestri rejoint celle de Daniel et Bernadette Nicod à Meylan et Grenoble, avec Stéphane Herpson, Sandrine Nicod et Tom Herpson.'
     ],
     footnote: 'Sources : Extraction exhaustive MatchID INSEE (82 actes HERPSON + 42 actes HERPSONT), registres publics du RCS Grenoble et confirmation familiale.'
   },
   {
     number: 5,
-    eyebrow: 'Herpson & Nicod · Chapitre 5 · Deux terroirs réunis',
-    title: 'Serge & Monique Herpson, Daniel & Bernadette Nicod : les prochaines pistes',
+    eyebrow: 'Herpson · Silvestri · Nicod · Chapitre 5',
+    title: 'Trois terroirs réunis : Picardie, Italie et Franche-Comté',
     period: 'XXe siècle – Aujourd’hui',
-    lead: 'D’un côté la Picardie laonnoise des Herpson, de l’autre la Franche-Comté et le Jura des Nicod : tes quatre grands-parents sont désormais inscrits au cœur de l’arbre.',
+    lead: 'Avec l’entrée en scène de Roger Herpson, Paulette († juillet 2009) et Espedito Silvestri, quatre générations prennent forme et dessinent une carte familiale à trois racines.',
     paragraphs: [
-      'Côté paternel, Serge et Monique Herpson assurent la continuité de l’un des noms les plus rares de France. Côté maternel, Daniel et Bernadette Nicod portent un patronyme profondément ancré dans le Doubs, le Jura et l’Ain (Gilley, Sombacour, Molinges, Saint-Claude, Champagnole, Arbent), issu du prénom ancien Nicodème (du grec Nikodêmos, « peuple vainqueur »).',
-      'Pour remonter encore plus loin et relier avec certitude les arrière-grands-parents exacts de chaque côté (y compris les noms de jeune fille de Monique et Bernadette), il suffira d’ajouter leurs communes et années de naissance via « Ma lignée » ou de les partager pour que les archives départementales fassent le reste !'
+      'Première racine : la Picardie laonnoise de Roger Herpson et Serge Herpson, où la consultation de l’acte de naissance public de 1913 à La Fère permettra de souder directement l’arbre personnel à la souche de 1676. Pour son épouse Paulette (décédée en juillet 2009), il suffira de connaître son nom de jeune fille ou sa commune de décès pour retrouver instantanément son acte INSEE.',
+      'Deuxième racine : l’Italie d’Espedito Silvestri et de sa fille Monique Silvestri (ép. Herpson). Le patronyme Silvestri (« de la forêt », 958 naissances recensées en France entre 1891 et 1990) et le prénom traditionnel italien Espedito ouvrent la porte aux registres numérisés italiens (portail Antenati) dès que la commune d’origine sera identifiée.',
+      'Troisième racine : la Franche-Comté et le Jura de Daniel et Bernadette Nicod (Doubs, Jura, Ain), dont le nom issu de Nicodème (« peuple vainqueur ») compte plus de 70 000 mentions dans les archives publiques.'
     ],
     footnote: 'Toutes tes modifications et notes personnelles sont enregistrées localement sur ton appareil et exportables en JSON ou GEDCOM (.ged).'
   }

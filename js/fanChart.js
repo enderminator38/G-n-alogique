@@ -8,7 +8,7 @@
  *   (aucune filiation non prouvée n'est mélangée dans l'arbre personnel).
  */
 
-import { BRANCH_META } from './data.js?v=6';
+import { BRANCH_META } from './data.js?v=7';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -97,7 +97,7 @@ export function renderFanChart({
     tooltip.style.top = `${top}px`;
   }
 
-  function drawPersonWedge({ person, rIn, rOut, aStart, aEnd, fill, stroke, roleLabel }) {
+  function drawPersonWedge({ person, rIn, rOut, aStart, aEnd, fill, stroke, roleLabel, subOverride }) {
     const d = describeArcWedge(cx, cy, rIn, rOut, aStart, aEnd);
     const wedge = el('path', {
       d,
@@ -132,12 +132,23 @@ export function renderFanChart({
     const aMid = (aStart + aEnd) / 2;
     const rMid = (rIn + rOut) / 2;
     const rot = aMid + 90;
+    const isGen4 = person?.generation === 4;
 
     // Primary line (First + Last name)
-    const namePos = polar(cx, cy, rMid + 8, aMid);
+    const namePos = polar(cx, cy, rMid + (isGen4 ? 9 : 8), aMid);
+    const cleanLast = person ? person.lastName.replace(/\s*\(ép\.[^)]*\)/i, '').trim() : '';
     const displayName = person
-      ? `${person.firstName} ${person.lastName.replace(/\s*\(ép\.[^)]*\)/i, '')}`
+      ? [person.firstName, cleanLast].filter(Boolean).join(' ')
       : '';
+
+    const fontSize =
+      person?.generation === 2
+        ? '15'
+        : isGen4
+          ? displayName.length > 15
+            ? '11'
+            : '12'
+          : '13.5';
 
     const txt = el(
       'text',
@@ -149,7 +160,7 @@ export function renderFanChart({
         transform: `rotate(${rot.toFixed(1)} ${namePos.x.toFixed(1)} ${namePos.y.toFixed(1)})`,
         fill: '#1C1917',
         'font-family': 'Plus Jakarta Sans, sans-serif',
-        'font-size': person?.generation === 2 ? '15' : '13.5',
+        'font-size': fontSize,
         'font-weight': '700',
         'pointer-events': 'none'
       },
@@ -157,11 +168,13 @@ export function renderFanChart({
     );
     gRoot.appendChild(txt);
 
-    // Secondary line (birth year or role)
+    // Secondary line (birth year, death clue or role)
     const subStr =
-      (person?.birthYear ? `Né${person.sex === 'F' ? 'e' : ''} en ${person.birthYear}` : roleLabel) || '';
+      subOverride ||
+      (person?.birthYear ? `Né${person.sex === 'F' ? 'e' : ''} en ${person.birthYear}` : roleLabel) ||
+      '';
     if (subStr) {
-      const subPos = polar(cx, cy, rMid - 12, aMid);
+      const subPos = polar(cx, cy, rMid - (isGen4 ? 11 : 12), aMid);
       const sub = el(
         'text',
         {
@@ -170,9 +183,9 @@ export function renderFanChart({
           'text-anchor': 'middle',
           'dominant-baseline': 'central',
           transform: `rotate(${rot.toFixed(1)} ${subPos.x.toFixed(1)} ${subPos.y.toFixed(1)})`,
-          fill: 'rgba(28, 25, 23, 0.62)',
+          fill: 'rgba(28, 25, 23, 0.64)',
           'font-family': 'JetBrains Mono, monospace',
-          'font-size': '10.5',
+          'font-size': isGen4 ? '9.5' : '10.5',
           'pointer-events': 'none'
         },
         subStr
@@ -280,7 +293,7 @@ export function renderFanChart({
   // === RING 3: 4 GRANDPARENTS (Confirmés par Tom) ===
   const gpList = [
     { id: 'gp-paternel-herpson', fill: '#DFCEBC', role: 'Grand-père paternel' },
-    { id: 'gm-paternelle', fill: '#E8DCCE', role: 'Grand-mère paternelle' },
+    { id: 'gm-paternelle', fill: '#F0DDD2', role: 'Grand-mère paternelle' },
     { id: 'gp-maternel-nicod', fill: '#DED3E8', role: 'Grand-père maternel' },
     { id: 'gm-maternelle', fill: '#EAE2F0', role: 'Grand-mère maternelle' }
   ];
@@ -298,7 +311,7 @@ export function renderFanChart({
     });
   });
 
-  // === RING 4: 8 GREAT-GRANDPARENTS (Honnêtement « À identifier ») ===
+  // === RING 4: 8 GREAT-GRANDPARENTS (3 confirmés + 5 « À identifier ») ===
   if (showGen4) {
     const serge = byId.get('gp-paternel-herpson');
     const monique = byId.get('gm-paternelle');
@@ -306,27 +319,104 @@ export function renderFanChart({
     const bernadette = byId.get('gm-maternelle');
 
     const ggpSlots = [
-      { label: `Père de ${serge?.firstName || 'Serge'}`, childId: 'gp-paternel-herpson', childName: `${serge?.firstName || 'Serge'} Herpson`, paternal: true },
-      { label: `Mère de ${serge?.firstName || 'Serge'}`, childId: 'gp-paternel-herpson', childName: `${serge?.firstName || 'Serge'} Herpson`, paternal: true },
-      { label: `Père de ${monique?.firstName || 'Monique'}`, childId: 'gm-paternelle', childName: `${monique?.firstName || 'Monique'} Herpson`, paternal: true },
-      { label: `Mère de ${monique?.firstName || 'Monique'}`, childId: 'gm-paternelle', childName: `${monique?.firstName || 'Monique'} Herpson`, paternal: true },
-      { label: `Père de ${daniel?.firstName || 'Daniel'}`, childId: 'gp-maternel-nicod', childName: `${daniel?.firstName || 'Daniel'} Nicod`, paternal: false },
-      { label: `Mère de ${daniel?.firstName || 'Daniel'}`, childId: 'gp-maternel-nicod', childName: `${daniel?.firstName || 'Daniel'} Nicod`, paternal: false },
-      { label: `Père de ${bernadette?.firstName || 'Bernadette'}`, childId: 'gm-maternelle', childName: `${bernadette?.firstName || 'Bernadette'} Nicod`, paternal: false },
-      { label: `Mère de ${bernadette?.firstName || 'Bernadette'}`, childId: 'gm-maternelle', childName: `${bernadette?.firstName || 'Bernadette'} Nicod`, paternal: false }
+      {
+        personId: 'roger-herpson',
+        fill: '#D6C0A8',
+        subOverride: '1913? · La Fère',
+        label: `Père de ${serge?.firstName || 'Serge'}`,
+        childId: 'gp-paternel-herpson',
+        childName: `${serge?.firstName || 'Serge'} Herpson`,
+        paternal: true
+      },
+      {
+        personId: 'paulette-herpson',
+        fill: '#E2D2C0',
+        subOverride: '† juil. 2009',
+        label: `Mère de ${serge?.firstName || 'Serge'}`,
+        childId: 'gp-paternel-herpson',
+        childName: `${serge?.firstName || 'Serge'} Herpson`,
+        paternal: true
+      },
+      {
+        personId: 'espedito-silvestri',
+        fill: '#EBD3C5',
+        subOverride: 'Italie · Silvestri',
+        label: `Père de ${monique?.firstName || 'Monique'}`,
+        childId: 'gm-paternelle',
+        childName: `${monique?.firstName || 'Monique'} Silvestri`,
+        paternal: true
+      },
+      {
+        personId: null,
+        label: `Mère de ${monique?.firstName || 'Monique'}`,
+        childId: 'gm-paternelle',
+        childName: `${monique?.firstName || 'Monique'} Silvestri`,
+        paternal: true,
+        silvestri: true
+      },
+      {
+        personId: null,
+        label: `Père de ${daniel?.firstName || 'Daniel'}`,
+        childId: 'gp-maternel-nicod',
+        childName: `${daniel?.firstName || 'Daniel'} Nicod`,
+        paternal: false
+      },
+      {
+        personId: null,
+        label: `Mère de ${daniel?.firstName || 'Daniel'}`,
+        childId: 'gp-maternel-nicod',
+        childName: `${daniel?.firstName || 'Daniel'} Nicod`,
+        paternal: false
+      },
+      {
+        personId: null,
+        label: `Père de ${bernadette?.firstName || 'Bernadette'}`,
+        childId: 'gm-maternelle',
+        childName: `${bernadette?.firstName || 'Bernadette'} Nicod`,
+        paternal: false
+      },
+      {
+        personId: null,
+        label: `Mère de ${bernadette?.firstName || 'Bernadette'}`,
+        childId: 'gm-maternelle',
+        childName: `${bernadette?.firstName || 'Bernadette'} Nicod`,
+        paternal: false
+      }
     ];
 
     const ggpStep = fanSpan / 8;
     ggpSlots.forEach((slot, idx) => {
-      drawUnknownWedge({
-        ...slot,
-        rIn: ringRadii[2] + 6,
-        rOut: ringRadii[3],
-        aStart: fanStart + idx * ggpStep + 0.6,
-        aEnd: fanStart + (idx + 1) * ggpStep - 0.6,
-        fill: slot.paternal ? '#F7F3EC' : '#F6F3F8',
-        stroke: slot.paternal ? 'rgba(139, 107, 79, 0.42)' : 'rgba(124, 108, 138, 0.42)'
-      });
+      const aStart = fanStart + idx * ggpStep + 0.5;
+      const aEnd = fanStart + (idx + 1) * ggpStep - 0.5;
+      const person = slot.personId ? byId.get(slot.personId) : null;
+
+      if (person) {
+        drawPersonWedge({
+          person,
+          rIn: ringRadii[2] + 3,
+          rOut: ringRadii[3],
+          aStart,
+          aEnd,
+          fill: slot.fill,
+          stroke: '#FAF8F4',
+          roleLabel: 'Arrière-grand-parent',
+          subOverride: slot.subOverride
+        });
+      } else {
+        drawUnknownWedge({
+          ...slot,
+          rIn: ringRadii[2] + 6,
+          rOut: ringRadii[3],
+          aStart: aStart + 0.2,
+          aEnd: aEnd - 0.2,
+          fill: slot.silvestri ? '#FAF1EC' : slot.paternal ? '#F7F3EC' : '#F6F3F8',
+          stroke: slot.silvestri
+            ? 'rgba(178, 103, 62, 0.42)'
+            : slot.paternal
+              ? 'rgba(139, 107, 79, 0.42)'
+              : 'rgba(124, 108, 138, 0.42)'
+        });
+      }
     });
   }
 
@@ -349,7 +439,7 @@ export function renderFanChart({
         'font-weight': '600',
         'letter-spacing': '0.06em'
       },
-      'CÔTÉ PATERNEL · HERPSON'
+      'CÔTÉ PATERNEL · HERPSON · SILVESTRI'
     )
   );
 
