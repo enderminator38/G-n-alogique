@@ -118,25 +118,25 @@ export const DEFAULT_PEOPLE = [
     status: 'verified',
     parents: ['gp-paternel-herpson', 'gm-paternelle'],
     spouses: ['sandrine-nicod'],
-    summary: 'Fils de Serge et Monique Herpson, père de Tom Herpson. Implanté à Meylan dans l’agglomération grenobloise.',
+    summary: 'Stéphane Christophe Charles Herpson, fils de Serge et Monique Herpson et père de Tom Herpson. Implanté à Meylan dans l’agglomération grenobloise.',
     story: [
       {
         year: '1977',
         title: 'Naissance',
         place: 'France',
-        text: 'Né en novembre 1977, fils de Serge Herpson et Monique Herpson.',
-        source: 'Confirmation familiale & RCS Grenoble'
+        text: 'Né en novembre 1977 (prénoms d’état civil : Stéphane, Christophe, Charles), fils de Serge Herpson et Monique Herpson.',
+        source: 'Confirmation familiale & BODACC / RCS Grenoble'
       },
       {
         year: '2013–2026',
         title: 'Implantation à Meylan, près de Grenoble',
         place: 'Meylan, Isère (38)',
-        text: 'Dirigeant dans l’agglomération grenobloise (Tabac Presse des Béalières à Meylan, activités immobilières et SCI TFL créée en 2021 avec Sandrine Herpson née Nicod).',
-        source: 'Registre public RCS Grenoble'
+        text: 'Directeur d’agence immobilière à Meylan (8 allée du Bret, 2013–2017), puis dirigeant du Tabac Presse des Béalières (12 place des Tuileaux, depuis 2021) et co-gérant de la SCI TFL créée en 2021 avec Sandrine Herpson née Nicod.',
+        source: 'Registre public RCS Grenoble & BODACC A n°20210108 / 20210137'
       }
     ],
     sources: [
-      { title: 'Extrait dirigeant public — RCS Grenoble', type: 'Registre public', detail: 'Stéphane Herpson (né nov. 1977), Meylan (38240).', url: 'https://www.pappers.fr/dirigeant/stephane_herpson_1977-11' }
+      { title: 'Extrait dirigeant & BODACC — RCS Grenoble', type: 'Registre public', detail: 'HERPSON Stéphane Christophe Charles (né nov. 1977), SIREN 795 388 164 & SCI TFL 899 204 911, Meylan (38240).', url: 'https://www.pappers.fr/entreprise/tfl-899204911' }
     ]
   },
   {
@@ -156,25 +156,25 @@ export const DEFAULT_PEOPLE = [
     status: 'verified',
     parents: ['gp-maternel-nicod', 'gm-maternelle'],
     spouses: ['stephane-herpson'],
-    summary: 'Fille de Daniel et Bernadette Nicod, mère de Tom Herpson. Née en décembre 1979 sous le nom de naissance Nicod.',
+    summary: 'Sandrine Béatrice Marie Denise Nicod (ép. Herpson), fille de Daniel et Bernadette Nicod et mère de Tom Herpson. Née en décembre 1979.',
     story: [
       {
         year: '1979',
         title: 'Naissance',
         place: 'France',
-        text: 'Née en décembre 1979, fille de Daniel Nicod et Bernadette Nicod.',
-        source: 'Confirmation familiale & RCS Grenoble'
+        text: 'Née en décembre 1979 (prénoms d’état civil : Sandrine, Béatrice, Marie, Denise), fille de Daniel Nicod et Bernadette Nicod.',
+        source: 'Confirmation familiale & BODACC / RCS Grenoble'
       },
       {
         year: '2021',
         title: 'Co-gérance à Meylan',
         place: 'Meylan, Isère (38)',
-        text: 'Co-gérante et associée de la SCI TFL à Meylan aux côtés de Stéphane Herpson.',
-        source: 'Registre public RCS Grenoble'
+        text: 'Co-gérante et associée de la SCI TFL à Meylan (12 place des Tuileaux) aux côtés de Stéphane Herpson.',
+        source: 'Registre public RCS Grenoble & BODACC A n°20210108'
       }
     ],
     sources: [
-      { title: 'Extrait dirigeant public — RCS Grenoble', type: 'Registre public', detail: 'Sandrine Herpson née Nicod (née déc. 1979), Meylan.', url: 'https://www.pappers.fr/dirigeant/sandrine_nicod_1979-12' }
+      { title: 'Extrait dirigeant & BODACC — RCS Grenoble', type: 'Registre public', detail: 'NICOD Sandrine Béatrice Marie Denise (ép. Herpson, née déc. 1979), SCI TFL, Meylan.', url: 'https://www.pappers.fr/entreprise/tfl-899204911' }
     ]
   },
 
@@ -1254,12 +1254,12 @@ export const DEFAULT_PEOPLE = [
     birthDate: '9 avril 1927',
     birthPlace: 'Laon, Aisne (02408)',
     deathDate: '25 juin 2018',
-    deathPlace: 'Sallanches, Haute-Savoie (74256)',
-    occupation: 'Trait d’union documenté entre l’Aisne et les Alpes',
+    deathPlace: 'Sallanches / Cluses, Haute-Savoie (74)',
+    occupation: 'Piste alpine · Aisne → Haute-Savoie',
     status: 'verified',
     parents: [],
-    spouses: [],
-    summary: 'Né à Laon (Aisne) en 1927 et décédé à Sallanches (Haute-Savoie) en 2018 à 91 ans. Il illustre la migration d’une branche Herpson du Laonnois vers l’arc alpin (Auvergne-Rhône-Alpes).',
+    spouses: ['lucette-lecomte-herpson'],
+    summary: 'Né à Laon (Aisne) en 1927, résidant à Cluses (Haute-Savoie) et décédé à Sallanches en 2018 à 91 ans. Avec Lucette Herpson née Lecomte (décédée à Cluses en février 2026 à 97 ans), c’est le seul foyer Herpson documenté dans les Alpes françaises (lien direct avec Serge Herpson non prouvé à ce stade).',
     story: [
       {
         year: '1927',
@@ -1270,15 +1270,45 @@ export const DEFAULT_PEOPLE = [
       },
       {
         year: '2018',
-        title: 'Fin de vie dans les Alpes',
-        place: 'Sallanches, Haute-Savoie',
-        text: 'Décède le 25 juin 2018 à Sallanches, au pied du Mont-Blanc, à 91 ans — à 1h30 de Grenoble.',
-        source: 'INSEE MatchID & Actes de décès de Sallanches (2018)',
+        title: 'Fin de vie à Cluses / Sallanches (Haute-Savoie)',
+        place: 'Cluses & Sallanches, Haute-Savoie',
+        text: 'Résidant à Cluses, il décède le 25 juin 2018 à Sallanches à 91 ans (avis paru dans Le Dauphiné Libéré le 1er juillet 2018) — à 1h30 de Grenoble.',
+        source: 'INSEE MatchID & Dans Nos Cœurs / Le Dauphiné Libéré',
         artifactId: 'art-migration-alpes'
       }
     ],
     sources: [
-      { title: 'INSEE MatchID & Registre des décès de Sallanches (2018)', type: 'État civil INSEE', detail: 'HERPSON Gérard Georges — 09/04/1927 Laon (02) – 25/06/2018 Sallanches (74).' }
+      { title: 'INSEE MatchID & Dans Nos Cœurs (Cluses / Sallanches, 2018)', type: 'État civil INSEE', detail: 'HERPSON Gérard Georges — 09/04/1927 Laon (02) – 25/06/2018 Sallanches (74), résidant Cluses (74).', url: 'https://www.dansnoscoeurs.fr/gerard-herpson/2455336' }
+    ]
+  },
+  {
+    id: 'lucette-lecomte-herpson',
+    generation: 3,
+    branch: 'grenoble',
+    firstName: 'Lucette',
+    lastName: 'Lecomte (ép. Herpson)',
+    sex: 'F',
+    birthYear: 1928,
+    birthDate: 'v. 1928–1929',
+    birthPlace: 'France (à préciser)',
+    deathDate: '22 février 2026',
+    deathPlace: 'Cluses / Bonneville, Haute-Savoie (74)',
+    occupation: 'Piste alpine · Cluses (Haute-Savoie)',
+    status: 'verified',
+    parents: [],
+    spouses: ['gerard-georges-herpson'],
+    summary: 'Décédée le 22 février 2026 à l’âge de 97 ans à Cluses (obsèques au crématorium de Bonneville le 2 mars 2026). Même commune alpine (Cluses 74) et même génération que Gérard Georges Herpson (1927–2018). Lien familial éventuel avec Serge Herpson non encore vérifié.',
+    story: [
+      {
+        year: '2026',
+        title: 'Décès à Cluses (Haute-Savoie)',
+        place: 'Cluses & Bonneville, Haute-Savoie',
+        text: 'Décédée le dimanche 22 février 2026 à 97 ans à Cluses (Haute-Savoie) ; obsèques célébrées le 2 mars 2026 au crématorium de Bonneville.',
+        source: 'Avis de décès Simplifia (28 février 2026)'
+      }
+    ],
+    sources: [
+      { title: 'Avis de décès — Cluses / Bonneville (février 2026)', type: 'Avis de décès', detail: 'Lucette HERPSON née LECOMTE, 97 ans, décédée le 22/02/2026 à Cluses (74).', url: 'https://www.simplifia.fr/avis-de-deces/lucette-herpson-cluses' }
     ]
   },
   {
