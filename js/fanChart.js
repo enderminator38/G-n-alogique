@@ -4,7 +4,7 @@
  * and tap-to-inspect ancestor drawer.
  */
 
-import { BRANCH_META } from './data.js';
+import { BRANCH_META } from './data.js?v=3';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 

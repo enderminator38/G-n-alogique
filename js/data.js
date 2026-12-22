@@ -1982,10 +1982,10 @@ export const PLACES = [
     lng: 5.764,
     span: '2013 – 2026',
     branch: 'grenoble',
-    count: 3,
-    description: 'Foyer contemporain de Tom Herpson (Grenoble) et de ses parents Stéphane Herpson et Sandrine Nicod (Meylan). Aucun décès Herpson antérieur en Isère : c’est le point de rencontre alpin entre la lignée picarde Herpson et la lignée maternelle Nicod.',
-    peopleIds: ['tom-herpson', 'stephane-herpson', 'sandrine-nicod'],
-    artifactIds: ['art-migration-alpes']
+    count: 7,
+    description: 'Foyer contemporain de Tom Herpson (Grenoble), de ses parents Stéphane Herpson et Sandrine Nicod (Meylan) et point de convergence entre les lignées de Serge & Monique Herpson et de Daniel & Bernadette Nicod.',
+    peopleIds: ['tom-herpson', 'stephane-herpson', 'sandrine-nicod', 'gp-paternel-herpson', 'gm-paternelle', 'gp-maternel-nicod', 'gm-maternelle'],
+    artifactIds: ['art-migration-alpes', 'art-origine-nicod']
   },
   {
     id: 'jura-nicod',
@@ -2023,7 +2023,7 @@ export const PLACES = [
     branch: 'crepy',
     count: 83,
     description: 'Petite ville historique du Laonnois (lieu du traité de Crépy de 1544). Berceau de Nicolas Louis Herpson (1740), de Léon Éloi (1869), de la grande famille de René Raymond (8 enfants), du Bar-Tabac d’Andrée Paule et du mandat municipal de Marc Henri Herpson.',
-    peopleIds: ['nicolas-herpsont', 'nicolas-louis-herpson', 'ernest-alfred-herpson', 'leon-eloi-herpson', 'palmyre-cordevant', 'rene-raymond-herpson', 'etienne-emile-herpson', 'andree-paule-herpson', 'marc-henri-herpson', 'gp-paternel-herpson'],
+    peopleIds: ['nicolas-herpsont', 'nicolas-louis-herpson', 'ernest-alfred-herpson', 'leon-eloi-herpson', 'palmyre-cordevant', 'rene-raymond-herpson', 'etienne-emile-herpson', 'andree-paule-herpson', 'marc-henri-herpson', 'gp-paternel-herpson', 'gm-paternelle'],
     artifactIds: ['art-cimetiere-crepy', 'art-insee-crepy']
   },
   {
