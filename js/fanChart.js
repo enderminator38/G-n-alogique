@@ -8,7 +8,7 @@
  *   (aucune filiation non prouvée n'est mélangée dans l'arbre personnel).
  */
 
-import { BRANCH_META } from './data.js?v=5';
+import { BRANCH_META } from './data.js?v=6';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 

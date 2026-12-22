@@ -1370,6 +1370,98 @@ export const DEFAULT_PEOPLE = [
     sources: [
       { title: 'INSEE MatchID & Avis d’obsèques (2022)', type: 'État civil INSEE', detail: '15/06/1939 Montigny-en-Gohelle – 10/07/2022 Hénin-Beaumont (83 ans).' }
     ]
+  },
+
+  // === PISTES SPÉCIFIQUES DÉCÈS 2009 (Fichier officiel INSEE HERPSON) ===
+  {
+    id: 'mauricette-andrea-herpson',
+    generation: 4,
+    branch: 'crepy',
+    firstName: 'Mauricette Andrea',
+    lastName: 'Herpson',
+    sex: 'F',
+    birthYear: 1933,
+    birthDate: '15 juin 1933',
+    birthPlace: 'Monceau-lès-Leups, Aisne (02492)',
+    deathDate: '1er décembre 2009',
+    deathPlace: 'La Fère, Aisne (02304)',
+    occupation: 'Piste décès 2009 (INSEE · 76 ans)',
+    status: 'verified',
+    parents: ['georges-charles-narcisse-herpson'],
+    spouses: [],
+    summary: 'L’une des deux seules femmes nées HERPSON décédées en 2009 dans tout le fichier INSEE français (décédée le 1er décembre 2009 à La Fère à 76 ans, acte n°126). Issue de la branche de Monceau-lès-Leups (Aisne), fille de Georges Charles Narcisse Herpson (1900–1975) et Marie Renée Dubuis (lien direct avec Serge Herpson non prouvé).',
+    story: [
+      {
+        year: '1933–2009',
+        title: 'Branche de Monceau-lès-Leups & La Fère (Aisne)',
+        place: 'Monceau-lès-Leups & La Fère, Aisne',
+        text: 'Née le 15 juin 1933 à Monceau-lès-Leups, sœur d’André Maurice (1924–1995), Maurice Marceau (1927–1993) et Claude Honoré (1937–2017). Décédée le 1er décembre 2009 à La Fère à l’âge de 76 ans.',
+        source: 'Fichier des décès INSEE (acte n°126, La Fère) & Geneanet (jacky60)'
+      }
+    ],
+    sources: [
+      { title: 'Fichier des décès de l’INSEE (Acte n°126 — La Fère)', type: 'État civil INSEE', detail: 'HERPSON Mauricette Andrea — née 15/06/1933 Monceau-lès-Leups (02), décédée 01/12/2009 La Fère (02), 76 ans.' }
+    ]
+  },
+  {
+    id: 'georges-charles-narcisse-herpson',
+    generation: 5,
+    branch: 'crepy',
+    firstName: 'Georges Charles Narcisse',
+    lastName: 'Herpson',
+    sex: 'M',
+    birthYear: 1900,
+    birthDate: '7 octobre 1900',
+    birthPlace: 'Monceau-lès-Leups, Aisne (02492)',
+    deathDate: '15 juillet 1975',
+    deathPlace: 'Monceau-lès-Leups, Aisne (02492)',
+    occupation: 'Branche de Monceau-lès-Leups (Aisne)',
+    status: 'verified',
+    parents: [],
+    spouses: [],
+    summary: 'Fils de Charles Eugène Herpson et Blanche Palmyre Dubuis. Marié le 8 juillet 1922 à Marie Renée Dubuis. Père de la fratrie née à Monceau-lès-Leups (André Maurice 1924, Maurice Marceau 1927, Mauricette Andrea 1933–2009, Claude Honoré 1937–2017).',
+    story: [
+      {
+        year: '1922',
+        title: 'Mariage avec Marie Renée Dubuis',
+        place: 'Monceau-lès-Leups, Aisne',
+        text: 'Épouse Marie Renée Dubuis le 8 juillet 1922. Décède le 15 juillet 1975 dans sa commune natale de Monceau-lès-Leups à 74 ans.',
+        source: 'Geneanet (jacky60) & INSEE MatchID'
+      }
+    ],
+    sources: [
+      { title: 'Geneanet (arbre jacky60) & INSEE MatchID', type: 'Geneanet / INSEE', detail: 'HERPSON Georges Charles Narcisse (07/10/1900 – 15/07/1975 Monceau-lès-Leups), époux Marie Renée Dubuis (08/07/1922).' }
+    ]
+  },
+  {
+    id: 'bernadette-emilienne-herpson',
+    generation: 4,
+    branch: 'nord',
+    firstName: 'Bernadette Émilienne',
+    lastName: 'Herpson',
+    sex: 'F',
+    birthYear: 1941,
+    birthDate: '24 mars 1941',
+    birthPlace: 'Saint-Amand-les-Eaux, Nord (59526)',
+    deathDate: '1er janvier 2009',
+    deathPlace: 'Rosult, Nord (59511)',
+    occupation: 'Piste décès 2009 (INSEE · 67 ans)',
+    status: 'verified',
+    parents: ['emile-herpson-nord'],
+    spouses: [],
+    summary: 'Seconde et dernière femme née HERPSON décédée en 2009 dans le fichier INSEE national (décédée le 1er janvier 2009 à Rosult, Nord, à 67 ans, acte n°1). Issue du foyer de Saint-Amand-les-Eaux fondé par Émile Herpson (1907–1977).',
+    story: [
+      {
+        year: '1941–2009',
+        title: 'Foyer de Saint-Amand-les-Eaux & Rosult (Nord)',
+        place: 'Saint-Amand-les-Eaux & Rosult, Nord',
+        text: 'Née le 24 mars 1941 à Saint-Amand-les-Eaux, décédée le 1er janvier 2009 à Rosult (Nord) à 67 ans (acte n°1).',
+        source: 'Fichier des décès INSEE (acte n°1, Rosult)'
+      }
+    ],
+    sources: [
+      { title: 'Fichier des décès de l’INSEE (Acte n°1 — Rosult)', type: 'État civil INSEE', detail: 'HERPSON Bernadette Emilienne — née 24/03/1941 Saint-Amand-les-Eaux (59), décédée 01/01/2009 Rosult (59), 67 ans.' }
+    ]
   }
 ];
 
