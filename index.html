@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Famille Herpson — Atlas généalogique (1676–2026)</title>
+  <meta name="description" content="Arbre généalogique interactif, archives sourcées, chronologie, carte des lieux et récit illustré de la famille Herpson / Herpsont, du Laonnois (Aisne) à Grenoble." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF8F4'/%3E%3Cpath d='M10 44 A22 22 0 0 1 54 44' fill='none' stroke='%238B6B4F' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M18 44 A14 14 0 0 1 46 44' fill='none' stroke='%234F745A' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='44' r='6' fill='%231C1917'/%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet Interactive Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Floating Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button id="brand-btn" class="pill-btn brand-pill" type="button" aria-label="Revenir à l'arbre">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-title">Famille Herpson</span>
+          <span class="brand-years">1676–2026</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button id="open-search-btn" class="pill-btn search-pill" type="button" aria-label="Rechercher un ancêtre ou un lieu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">Rechercher</span>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </button>
+        <button id="open-editor-btn" class="pill-btn accent-pill" type="button" aria-label="Compléter ma lignée">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span class="editor-label">Ma lignée</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="main-stage" class="main-stage" role="main">
+      <!-- VIEW 1: ARBRE (FAN CHART + BRANCHES) -->
+      <section id="view-tree" class="view active" aria-label="Arbre généalogique">
+        <div class="tree-toolbar">
+          <div class="tree-controls-left">
+            <div class="segmented" role="tablist" aria-label="Mode d'affichage de l'arbre">
+              <button class="seg-btn active" data-tree-mode="fan" type="button" role="tab" aria-selected="true">Éventail</button>
+              <button class="seg-btn" data-tree-mode="branches" type="button" role="tab" aria-selected="false">Lignées</button>
+            </div>
+            <label class="select-pill" id="gen-select-wrap">
+              <span class="sr-only">Nombre de générations</span>
+              <select id="gen-select" aria-label="Nombre de générations">
+                <option value="10" selected>10 générations</option>
+                <option value="6">6 générations</option>
+                <option value="4">4 générations</option>
+              </select>
+            </label>
+          </div>
+          <div class="tree-controls-right" id="zoom-controls">
+            <button id="zoom-out-btn" class="icon-pill" type="button" aria-label="Dézoomer">−</button>
+            <span id="zoom-label" class="zoom-readout">100%</span>
+            <button id="zoom-in-btn" class="icon-pill" type="button" aria-label="Zoomer">+</button>
+            <button id="zoom-reset-btn" class="icon-pill text-pill" type="button" aria-label="Recentrer">Centrer</button>
+          </div>
+        </div>
+
+        <!-- Privacy bridge banner (dismissible, super clear) -->
+        <div id="bridge-banner" class="bridge-banner">
+          <div class="bridge-banner-copy">
+            <strong>Pont des 75 ans :</strong> les archives publiques remontent jusqu’à <strong>1676</strong> dans l’Aisne. Confirme tes parents et renseigne tes grands-parents pour relier ta lignée exacte.
+          </div>
+          <div class="bridge-banner-actions">
+            <button id="banner-edit-btn" class="mini-btn primary" type="button">Compléter</button>
+            <button id="banner-close-btn" class="mini-btn ghost" type="button" aria-label="Masquer">✕</button>
+          </div>
+        </div>
+
+        <!-- Legend strip (cleanly outside fan canvas) -->
+        <div class="fan-legend" id="fan-legend"></div>
+
+        <!-- Fan Chart Canvas -->
+        <div id="fan-stage" class="fan-stage">
+          <svg id="fan-svg" class="fan-svg" role="img" aria-label="Éventail généalogique de la famille Herpson"></svg>
+          <div id="fan-tooltip" class="fan-tooltip hidden" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Mobile-friendly Branches / Directory Mode -->
+        <div id="branches-stage" class="branches-stage hidden"></div>
+      </section>
+
+      <!-- VIEW 2: ARCHIVES -->
+      <section id="view-artifacts" class="view" aria-label="Archives et documents">
+        <div class="view-container">
+          <div class="view-header">
+            <p class="eyebrow">Fonds documentaires · 1766 – 2026</p>
+            <h1>Archives &amp; Sources</h1>
+            <p class="view-subtitle">Actes notariés, registres paroissiaux, relevés de cimetières et index officiel de l’INSEE. Touche un document pour l’ouvrir en visionneuse annotée.</p>
+          </div>
+
+          <div class="filter-bar" id="artifact-filters"></div>
+          <div class="artifacts-grid" id="artifacts-grid"></div>
+
+          <!-- Searchable INSEE MatchID Extract -->
+          <div class="insee-panel">
+            <div class="insee-header">
+              <div>
+                <p class="eyebrow">Open Data · INSEE / MatchID (1970–2026)</p>
+                <h2>Registre officiel des décès HERPSON &amp; HERPSONT</h2>
+                <p class="muted-copy">82 personnes nommées <strong>HERPSON</strong> et 42 <strong>HERPSONT</strong> recensées dans toute la France depuis 1970 (dont 62 % dans l’Aisne, 0 en Isère).</p>
+              </div>
+              <input id="insee-filter-input" class="inline-search" type="search" placeholder="Filtrer par prénom, commune ou dépt (02, 59, 74)…" aria-label="Filtrer le registre INSEE" />
+            </div>
+            <div class="insee-table-wrap">
+              <table class="insee-table">
+                <thead>
+                  <tr>
+                    <th>Nom &amp; Prénoms</th>
+                    <th>Naissance</th>
+                    <th>Décès</th>
+                    <th>Âge</th>
+                  </tr>
+                </thead>
+                <tbody id="insee-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: CHRONOLOGIE -->
+      <section id="view-timeline" class="view" aria-label="Chronologie familiale">
+        <div class="view-container narrow">
+          <div class="view-header">
+            <p class="eyebrow">350 ans d’histoire · 1636 – 2026</p>
+            <h1>Chronologie</h1>
+            <p class="view-subtitle">Des guerres de Picardie aux ateliers de lin d’Anguilcourt-le-Sart, puis des collines de Fourdrain jusqu’aux Alpes grenobloises.</p>
+          </div>
+
+          <div class="timeline-controls">
+            <div class="segmented" role="tablist" aria-label="Filtrer la chronologie">
+              <button class="seg-btn active" data-tl-filter="all" type="button">Tous les événements</button>
+              <button class="seg-btn" data-tl-filter="story" type="button">Récits clés</button>
+            </div>
+            <div class="branch-pills" id="tl-branch-filters"></div>
+          </div>
+
+          <div class="timeline-feed" id="timeline-feed"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: LIEUX (CARTE INTERACTIVE) -->
+      <section id="view-places" class="view" aria-label="Carte des lieux familiaux">
+        <div class="places-layout">
+          <div class="map-wrap">
+            <div id="places-map" class="places-map" aria-label="Carte interactive des communes de la famille Herpson"></div>
+            <div class="map-quick-bar">
+              <button class="map-chip active" data-map-focus="france" type="button">France</button>
+              <button class="map-chip" data-map-focus="aisne" type="button">Berceau · Aisne (02)</button>
+              <button class="map-chip" data-map-focus="alpes" type="button">Alpes · Grenoble</button>
+              <button class="map-chip" data-map-focus="nord" type="button">Nord · Bassin minier</button>
+            </div>
+          </div>
+
+          <aside class="places-sidebar" id="places-sidebar" aria-label="Détails du lieu sélectionné">
+            <div id="place-detail-content"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 5: RÉCIT (LIVRE FAMILIAL ILLUSTRÉ) -->
+      <section id="view-summary" class="view" aria-label="Récit de la famille">
+        <div class="view-container book-container">
+          <div class="book-cover">
+            <p class="eyebrow">Chronique familiale sourcée · Édition Grenoble 2026</p>
+            <h1 class="book-title">De la Picardie aux Alpes</h1>
+            <p class="book-subtitle">Histoire documentée du patronyme <em>Herpson / Herpsont</em> — 1676–2026</p>
+            <div class="book-toc" id="book-toc"></div>
+          </div>
+
+          <article id="book-chapters" class="book-chapters"></article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Navigation Pill (inspired by Tyler Beauchamp's demo, thumb-friendly on mobile) -->
+    <nav class="bottom-nav" role="navigation" aria-label="Navigation principale">
+      <button class="nav-item active" data-view="tree" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-6"/><path d="M6 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M2 14c0-5.5 4.5-10 10-10s10 4.5 10 10"/></svg>
+        <span>Arbre</span>
+      </button>
+      <button class="nav-item" data-view="artifacts" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Archives</span>
+      </button>
+      <button class="nav-item" data-view="timeline" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>Chronologie</span>
+      </button>
+      <button class="nav-item" data-view="places" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Lieux</span>
+      </button>
+      <button class="nav-item" data-view="summary" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Récit</span>
+      </button>
+    </nav>
+
+    <!-- ANCESTOR DETAIL DRAWER (Right drawer on desktop / Bottom sheet on mobile) -->
+    <div id="drawer-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+    <aside id="person-drawer" class="person-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-person-name">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-badges" id="drawer-badges"></div>
+          <h2 id="drawer-person-name" class="drawer-name"></h2>
+          <p id="drawer-person-meta" class="drawer-meta"></p>
+        </div>
+        <button id="drawer-close-btn" class="icon-close" type="button" aria-label="Fermer la fiche">✕</button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button class="drawer-tab active" data-drawer-tab="story" type="button" role="tab">Histoire</button>
+        <button class="drawer-tab" data-drawer-tab="family" type="button" role="tab">Famille</button>
+        <button class="drawer-tab" data-drawer-tab="sources" type="button" role="tab">Sources</button>
+        <button class="drawer-tab" data-drawer-tab="notes" type="button" role="tab">Notes</button>
+      </div>
+
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+
+    <!-- FULL-SCREEN DARK ARCHIVAL VIEWER -->
+    <div id="artifact-modal" class="artifact-modal hidden" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+      <div class="viewer-topbar">
+        <div class="viewer-title-group">
+          <span id="viewer-category" class="viewer-badge"></span>
+          <h2 id="viewer-title"></h2>
+        </div>
+        <div class="viewer-actions">
+          <button id="viewer-toggle-parsed" class="viewer-btn active" type="button">Texte analysé</button>
+          <a id="viewer-external-link" class="viewer-btn" href="#" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          <button id="viewer-close-btn" class="viewer-btn close" type="button" aria-label="Fermer la visionneuse">✕</button>
+        </div>
+      </div>
+
+      <div class="viewer-workspace">
+        <div class="viewer-document-pane" id="viewer-document-pane"></div>
+        <aside class="viewer-parsed-pane" id="viewer-parsed-pane"></aside>
+      </div>
+    </div>
+
+    <!-- COMMAND-K SEARCH MODAL -->
+    <div id="search-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Recherche globale">
+      <div class="modal-card search-card">
+        <div class="search-input-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="global-search-input" type="search" placeholder="Chercher un ancêtre, un village, un métier, une date…" autocomplete="off" />
+          <button id="search-close-btn" class="icon-close small" type="button" aria-label="Fermer">✕</button>
+        </div>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+    </div>
+
+    <!-- FAMILY BRIDGE EDITOR + GEDCOM MODAL -->
+    <div id="editor-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="modal-card editor-card">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Personnalisation &amp; Export</p>
+            <h2 id="editor-title">Compléter ma lignée familiale</h2>
+          </div>
+          <button id="editor-close-btn" class="icon-close small" type="button" aria-label="Fermer">✕</button>
+        </div>
+
+        <p class="modal-intro">
+          Renseigne ici les prénoms, noms de jeune fille et villes de tes parents et grands-parents pour combler le délai de confidentialité des 75 ans. Tout est enregistré sur ton téléphone et exportable en <strong>GEDCOM (.ged)</strong>.
+        </p>
+
+        <form id="bridge-form" class="bridge-form">
+          <div class="form-group-title">Parents (Génération 2)</div>
+          <div class="form-grid">
+            <label>
+              <span>Père (prénom &amp; nom)</span>
+              <input type="text" id="ed-father-name" placeholder="Ex. Stéphane Herpson" />
+            </label>
+            <label>
+              <span>Naissance / Lieu</span>
+              <input type="text" id="ed-father-meta" placeholder="Ex. Nov. 1977 · Meylan" />
+            </label>
+            <label>
+              <span>Mère (prénom &amp; nom de naissance)</span>
+              <input type="text" id="ed-mother-name" placeholder="Ex. Sandrine Nicod" />
+            </label>
+            <label>
+              <span>Naissance / Lieu</span>
+              <input type="text" id="ed-mother-meta" placeholder="Ex. Déc. 1979 · Meylan" />
+            </label>
+          </div>
+
+          <div class="form-group-title">Grands-parents paternels (Génération 3)</div>
+          <div class="form-grid">
+            <label>
+              <span>Grand-père paternel (Herpson)</span>
+              <input type="text" id="ed-gpp-name" placeholder="Ex. Jean-Pierre Herpson" />
+            </label>
+            <label>
+              <span>Année &amp; commune</span>
+              <input type="text" id="ed-gpp-meta" placeholder="Ex. 1950 · Laon (02)" />
+            </label>
+            <label>
+              <span>Grand-mère paternelle (nom de jeune fille)</span>
+              <input type="text" id="ed-gmp-name" placeholder="Ex. Marie Dupont" />
+            </label>
+            <label>
+              <span>Année &amp; commune</span>
+              <input type="text" id="ed-gmp-meta" placeholder="Ex. 1952 · Grenoble" />
+            </label>
+          </div>
+
+          <div class="form-group-title">Grands-parents maternels (Génération 3)</div>
+          <div class="form-grid">
+            <label>
+              <span>Grand-père maternel (Nicod)</span>
+              <input type="text" id="ed-gpm-name" placeholder="Ex. Michel Nicod" />
+            </label>
+            <label>
+              <span>Année &amp; commune</span>
+              <input type="text" id="ed-gpm-meta" placeholder="Ex. 1951 · Lons-le-Saunier" />
+            </label>
+            <label>
+              <span>Grand-mère maternelle (nom de jeune fille)</span>
+              <input type="text" id="ed-gmm-name" placeholder="Ex. Françoise Martin" />
+            </label>
+            <label>
+              <span>Année &amp; commune</span>
+              <input type="text" id="ed-gmm-meta" placeholder="Ex. 1954 · Chambéry" />
+            </label>
+          </div>
+
+          <div class="editor-actions">
+            <button type="submit" class="primary-btn">Enregistrer sur cet appareil</button>
+            <div class="secondary-actions">
+              <button type="button" id="export-gedcom-btn" class="outline-btn">Exporter .GED (GEDCOM)</button>
+              <button type="button" id="export-json-btn" class="outline-btn">Exporter JSON</button>
+              <button type="button" id="reset-data-btn" class="outline-btn danger">Réinitialiser</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
