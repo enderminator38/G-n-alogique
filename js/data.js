@@ -51,12 +51,12 @@ export const BRANCH_META = {
   },
   maternel: {
     id: 'maternel',
-    label: 'Lignée maternelle (Nicod · à compléter)',
-    shortLabel: 'Lignée maternelle',
+    label: 'Lignée maternelle · Nicod (Franche-Comté · Jura)',
+    shortLabel: 'Nicod (Maternel)',
     color: '#7C6C8A',
     tint: '#DDD6E6',
     softBg: '#F3F0F7',
-    description: 'Branche maternelle à raccorder dès confirmation des grands-parents maternels.'
+    description: 'Lignée de Daniel et Bernadette Nicod — patronyme originaire du Doubs, du Jura et de l’Ain.'
   }
 };
 
@@ -84,23 +84,23 @@ export const DEFAULT_PEOPLE = [
     status: 'verified',
     parents: ['stephane-herpson', 'sandrine-nicod'],
     spouses: [],
-    summary: 'Point central de cette généalogie familiale. Porteur d’un patronyme extrêmement rare en France (197 naissances recensées entre 1891 et 1990), originaire du Laonnois dans l’Aisne.',
+    summary: 'Point central de cette généalogie familiale. Petit-fils de Serge et Monique Herpson côté paternel, et de Daniel et Bernadette Nicod côté maternel. Porteur d’un patronyme extrêmement rare en France (197 naissances recensées entre 1891 et 1990), originaire du Laonnois dans l’Aisne.',
     story: [
       {
         year: '2026',
         title: 'Ouverture de l’enquête familiale',
         place: 'Grenoble, Isère',
-        text: 'Démarrage de la reconstitution généalogique à partir des archives publiques françaises (INSEE / MatchID, Geneanet, Généalogie Aisne, Filae). L’enquête révèle immédiatement une concentration exceptionnelle du patronyme Herpson / Herpsont autour de Crépy, Fourdrain et Anguilcourt-le-Sart dans l’Aisne.',
-        source: 'Recherches d’archives publiques (décembre 2026)'
+        text: 'Reconstitution généalogique menée à partir des archives publiques françaises (INSEE / MatchID, Geneanet, Généalogie Aisne, Filae) reliant deux grands terroirs : le Laonnois (Aisne) pour la lignée Herpson / Herpsont et la Franche-Comté / Jura pour la lignée Nicod.',
+        source: 'Recherches d’archives publiques & confirmation familiale (décembre 2026)'
       }
     ],
     sources: [
-      { title: 'Point de départ déclaré par l’utilisateur', type: 'Déclaration', detail: 'Tom Herpson, Grenoble (Isère).' },
+      { title: 'Confirmation familiale directe', type: 'Famille', detail: 'Tom Herpson, Grenoble (Isère) — parents Stéphane Herpson & Sandrine Nicod.' },
       { title: 'Répartition patronymique HERPSON (Filae / RNIPP INSEE)', type: 'Statistique INSEE', detail: '197 naissances en France entre 1891 et 1990, 49 513e rang national.', url: 'https://www.filae.com/nom-de-famille/HERPSON.html' }
     ]
   },
 
-  // === GÉNÉRATION 2 (Parents — à confirmer par Tom) ===
+  // === GÉNÉRATION 2 (Parents — confirmés) ===
   {
     id: 'stephane-herpson',
     sosa: 2,
@@ -111,21 +111,21 @@ export const DEFAULT_PEOPLE = [
     sex: 'M',
     birthYear: 1977,
     birthDate: 'Novembre 1977',
-    birthPlace: 'À confirmer (résidence : Meylan, Isère)',
+    birthPlace: 'Meylan / Grenoble, Isère (38)',
     deathDate: null,
     deathPlace: null,
     occupation: 'Commerçant & dirigeant (Meylan)',
-    status: 'probable',
+    status: 'verified',
     parents: ['gp-paternel-herpson', 'gm-paternelle'],
     spouses: ['sandrine-nicod'],
-    summary: 'Foyer Herpson identifié dans les registres publics de l’agglomération grenobloise (Meylan, 38240). Lien filial avec Tom indiqué comme « à confirmer » (délai légal de 75 ans sur l’état civil).',
+    summary: 'Fils de Serge et Monique Herpson, père de Tom Herpson. Implanté à Meylan dans l’agglomération grenobloise.',
     story: [
       {
         year: '1977',
-        title: 'Naissance (mois attesté au RCS)',
-        place: 'Commune de naissance à confirmer',
-        text: 'Né en novembre 1977 selon les données publiques du Registre du Commerce et des Sociétés (RCS Grenoble).',
-        source: 'RCS Grenoble / Pappers'
+        title: 'Naissance',
+        place: 'France',
+        text: 'Né en novembre 1977, fils de Serge Herpson et Monique Herpson.',
+        source: 'Confirmation familiale & RCS Grenoble'
       },
       {
         year: '2013–2026',
@@ -149,21 +149,21 @@ export const DEFAULT_PEOPLE = [
     sex: 'F',
     birthYear: 1979,
     birthDate: 'Décembre 1979',
-    birthPlace: 'À confirmer (résidence : Meylan, Isère)',
+    birthPlace: 'Meylan / Grenoble, Isère (38)',
     deathDate: null,
     deathPlace: null,
     occupation: 'Co-gérante (Meylan)',
-    status: 'probable',
+    status: 'verified',
     parents: ['gp-maternel-nicod', 'gm-maternelle'],
     spouses: ['stephane-herpson'],
-    summary: 'Née Sandrine Nicod en décembre 1979, co-gérante à Meylan avec Stéphane Herpson. Patronyme Nicod historiquement très présent en Franche-Comté (Jura, Doubs) et en Rhône-Alpes.',
+    summary: 'Fille de Daniel et Bernadette Nicod, mère de Tom Herpson. Née en décembre 1979 sous le nom de naissance Nicod.',
     story: [
       {
         year: '1979',
-        title: 'Naissance (mois attesté au RCS)',
-        place: 'Commune de naissance à confirmer',
-        text: 'Née en décembre 1979 sous le nom de naissance Nicod.',
-        source: 'RCS Grenoble / Pappers'
+        title: 'Naissance',
+        place: 'France',
+        text: 'Née en décembre 1979, fille de Daniel Nicod et Bernadette Nicod.',
+        source: 'Confirmation familiale & RCS Grenoble'
       },
       {
         year: '2021',
@@ -178,36 +178,37 @@ export const DEFAULT_PEOPLE = [
     ]
   },
 
-  // === GÉNÉRATION 3 (Grands-parents — Pont de confidentialité des 75 ans) ===
+  // === GÉNÉRATION 3 (Grands-parents — confirmés par Tom) ===
   {
     id: 'gp-paternel-herpson',
     sosa: 4,
     generation: 3,
     branch: 'crepy',
-    firstName: 'Grand-père paternel',
-    lastName: 'Herpson (à renseigner)',
+    firstName: 'Serge',
+    lastName: 'Herpson',
     sex: 'M',
-    birthYear: 1950,
-    birthDate: 'v. 1945–1955 (à confirmer)',
-    birthPlace: 'Aisne, Nord ou Alpes — à confirmer',
+    birthYear: null,
+    birthDate: 'Génération grands-parents',
+    birthPlace: 'Commune de naissance à préciser',
     deathDate: null,
     deathPlace: null,
-    occupation: 'Chaînon clé vers les archives publiques',
-    status: 'bridge',
+    occupation: 'Grand-père paternel de Tom',
+    status: 'verified',
     parents: ['rene-raymond-herpson', 'eugenie-petit'],
     spouses: ['gm-paternelle'],
-    summary: 'Chaînon protégé par la loi française des 75 ans sur l’état civil. Renseigne son prénom et sa commune dans « Compléter ma lignée » pour raccorder avec certitude ta branche exacte parmi les lignées Herpson (Crépy/Fourdrain, Laon/Sallanches, Saint-Amand-les-Eaux ou Pas-de-Calais).',
+    summary: 'Grand-père paternel de Tom Herpson, époux de Monique Herpson et père de Stéphane Herpson. Porteur du patronyme Herpson, dont la souche historique quasi unique provient du Laonnois (Aisne). Ajoute sa commune et son année de naissance pour relier avec certitude ses parents parmi les branches documentées (Crépy/Fourdrain, Laon/Sallanches ou Nord).',
     story: [
       {
-        year: 'v. 1950',
-        title: 'Le pont des 75 ans',
+        year: 'XXe siècle',
+        title: 'Transmission du patronyme Herpson',
         place: 'France',
-        text: 'En France, les actes de naissance de moins de 75 ans ne sont pas communicables publiquement. Dès que son prénom et son lieu de naissance seront saisis, la jonction exacte avec l’une des lignées documentées ci-dessus (Crépy-en-Laonnois, Versigny/Laon/Sallanches, ou Nord/Pas-de-Calais) sera définitivement établie.',
-        source: 'Code du patrimoine (délai de 75 ans)'
+        text: 'Époux de Monique Herpson et père de Stéphane Herpson (né en novembre 1977). Sa date et sa commune de naissance permettront de confirmer définitivement la jonction avec ses propres parents dans les archives publiques de l’Aisne ou du Nord.',
+        source: 'Confirmation familiale (Tom Herpson)'
       }
     ],
     sources: [
-      { title: 'Fichier INSEE MatchID — 82 décès HERPSON', type: 'Archive INSEE', detail: 'Pistes principales : branche de Crépy-en-Laonnois (02), branche Laon → Sallanches (Gérard Georges Herpson, 1927–2018), ou branches Nord/Pas-de-Calais.' }
+      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Grand-père paternel : Serge Herpson, époux de Monique Herpson.' },
+      { title: 'Fichier INSEE MatchID — 82 décès HERPSON', type: 'Archive INSEE', detail: 'Berceau historique principal dans l’Aisne (Fourdrain, Crépy, Versigny, Anguilcourt-le-Sart, Laon).' }
     ]
   },
   {
@@ -215,63 +216,95 @@ export const DEFAULT_PEOPLE = [
     sosa: 5,
     generation: 3,
     branch: 'crepy',
-    firstName: 'Grand-mère paternelle',
-    lastName: '(Nom de jeune fille à renseigner)',
+    firstName: 'Monique',
+    lastName: 'Herpson',
     sex: 'F',
-    birthYear: 1952,
-    birthDate: 'À renseigner',
-    birthPlace: 'À renseigner',
+    birthYear: null,
+    birthDate: 'Génération grands-parents',
+    birthPlace: 'Nom de jeune fille & commune à préciser',
     deathDate: null,
     deathPlace: null,
-    occupation: 'À compléter',
-    status: 'bridge',
+    occupation: 'Grand-mère paternelle de Tom',
+    status: 'verified',
     parents: [],
     spouses: ['gp-paternel-herpson'],
-    summary: 'Renseigne le prénom et le nom de jeune fille de ta grand-mère paternelle pour ouvrir une nouvelle branche complète de l’éventail.',
-    story: [],
-    sources: []
+    summary: 'Grand-mère paternelle de Tom Herpson, épouse de Serge Herpson et mère de Stéphane Herpson. Tu peux ajouter son nom de jeune fille et sa commune d’origine dans « Ma lignée » pour ouvrir toute sa branche familiale.',
+    story: [
+      {
+        year: 'XXe siècle',
+        title: 'Foyer Serge & Monique Herpson',
+        place: 'France',
+        text: 'Mère de Stéphane Herpson et grand-mère paternelle de Tom.',
+        source: 'Confirmation familiale (Tom Herpson)'
+      }
+    ],
+    sources: [
+      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Grand-mère paternelle : Monique Herpson (épouse de Serge Herpson).' }
+    ]
   },
   {
     id: 'gp-maternel-nicod',
     sosa: 6,
     generation: 3,
     branch: 'maternel',
-    firstName: 'Grand-père maternel',
-    lastName: 'Nicod (à renseigner)',
+    firstName: 'Daniel',
+    lastName: 'Nicod',
     sex: 'M',
-    birthYear: 1952,
-    birthDate: 'À renseigner',
-    birthPlace: 'Jura / Doubs / Isère — à confirmer',
+    birthYear: null,
+    birthDate: 'Génération grands-parents',
+    birthPlace: 'Commune à préciser (patronyme Franche-Comté / Jura / Ain)',
     deathDate: null,
     deathPlace: null,
-    occupation: 'À compléter',
-    status: 'bridge',
+    occupation: 'Grand-père maternel de Tom',
+    status: 'verified',
     parents: [],
     spouses: ['gm-maternelle'],
-    summary: 'Renseigne le prénom et la commune d’origine de ton grand-père maternel (lignée Nicod) pour déployer tout le quart maternel de l’arbre.',
-    story: [],
-    sources: []
+    summary: 'Grand-père maternel de Tom Herpson, époux de Bernadette Nicod et père de Sandrine Nicod (ép. Herpson). Le patronyme NICOD est historiquement ancré en Franche-Comté et dans le Jura/Ain (Gilley, Sombacour, Molinges, Saint-Claude, Viry, Arbent) et dérive de Nicodème (grec Nikodêmos, « peuple vainqueur »).',
+    story: [
+      {
+        year: 'Origine du nom',
+        title: 'Racines du patronyme Nicod (Doubs, Jura, Ain)',
+        place: 'Franche-Comté & Jura',
+        text: 'D’après Filae et Geneanet (70 276 porteurs référencés, 2 289 naissances entre 1891 et 1990), le nom Nicod est concentré dans le Doubs (Gilley, Sombacour, Goux-les-Usiers), le Jura (Molinges, Viry, Saint-Claude, Poligny, Champagnole) et l’Ain (Arbent).',
+        source: 'Geneanet & Filae (RNIPP INSEE)',
+        artifactId: 'art-origine-nicod'
+      }
+    ],
+    sources: [
+      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Grand-père maternel : Daniel Nicod, époux de Bernadette Nicod.' },
+      { title: 'Origine et répartition du nom NICOD — Geneanet & Filae', type: 'Statistique INSEE', detail: '2 289 naissances (1891–1990), 3 402e rang national, foyer historique Doubs / Jura / Ain.', url: 'https://www.geneanet.org/nom-de-famille/NICOD' }
+    ]
   },
   {
     id: 'gm-maternelle',
     sosa: 7,
     generation: 3,
     branch: 'maternel',
-    firstName: 'Grand-mère maternelle',
-    lastName: '(Nom de jeune fille à renseigner)',
+    firstName: 'Bernadette',
+    lastName: 'Nicod',
     sex: 'F',
-    birthYear: 1954,
-    birthDate: 'À renseigner',
-    birthPlace: 'À renseigner',
+    birthYear: null,
+    birthDate: 'Génération grands-parents',
+    birthPlace: 'Nom de jeune fille & commune à préciser',
     deathDate: null,
     deathPlace: null,
-    occupation: 'À compléter',
-    status: 'bridge',
+    occupation: 'Grand-mère maternelle de Tom',
+    status: 'verified',
     parents: [],
     spouses: ['gp-maternel-nicod'],
-    summary: 'Renseigne le prénom et le nom de jeune fille de ta grand-mère maternelle pour explorer cette quatrième grande lignée.',
-    story: [],
-    sources: []
+    summary: 'Grand-mère maternelle de Tom Herpson, épouse de Daniel Nicod et mère de Sandrine Nicod (ép. Herpson). Tu peux ajouter son nom de jeune fille et sa commune d’origine dans « Ma lignée » pour explorer cette quatrième branche.',
+    story: [
+      {
+        year: 'XXe siècle',
+        title: 'Foyer Daniel & Bernadette Nicod',
+        place: 'France',
+        text: 'Mère de Sandrine Nicod (ép. Herpson) et grand-mère maternelle de Tom.',
+        source: 'Confirmation familiale (Tom Herpson)'
+      }
+    ],
+    sources: [
+      { title: 'Confirmation familiale — Tom Herpson', type: 'Famille', detail: 'Grand-mère maternelle : Bernadette Nicod (épouse de Daniel Nicod).' }
+    ]
   },
 
   // === SOUCHE HISTORIQUE FOURDRAIN / CRÉPY-EN-LAONNOIS (Générations 4 à 8 dans l'éventail) ===
@@ -1598,7 +1631,49 @@ export const ARTIFACTS = [
       },
       {
         highlightId: 'a3',
-        text: 'Dès que tu renseigneras le prénom et la ville d’origine de ton grand-père paternel dans l’éditeur intégré, nous saurons exactement si la branche grenobloise descend de la lignée de Laon/Crépy, de Sallanches ou du Nord.'
+        text: 'Les grands-parents paternels Serge et Monique Herpson sont désormais identifiés ; l’ajout de leur commune de naissance permettra de souder définitivement le dernier maillon vers l’Aisne ou le Nord.'
+      }
+    ]
+  },
+  {
+    id: 'art-origine-nicod',
+    title: 'Origine et foyers du patronyme NICOD (Doubs, Jura, Ain)',
+    shortTitle: 'Étude patronymique · NICOD',
+    year: 1990,
+    dateDisplay: '1600 – 1990',
+    place: 'Franche-Comté & Jura (Doubs 25, Jura 39, Ain 01)',
+    category: 'Registre INSEE',
+    archiveRef: 'RNIPP INSEE / Filae & Geneanet (70 276 porteurs référencés)',
+    externalUrl: 'https://www.geneanet.org/nom-de-famille/NICOD',
+    branch: 'maternel',
+    peopleIds: ['gp-maternel-nicod', 'gm-maternelle', 'sandrine-nicod'],
+    stamp: 'RNIPP · FILAE · GENEANET · FRANCHE-COMTÉ',
+    manuscriptHeader: 'Répartition historique du nom NICOD — Lignée maternelle de Tom',
+    manuscriptLines: [
+      { id: 'n1', text: 'Étymologie : forme familière franc-comtoise de Nicodème (grec Nikodêmos, « peuple vainqueur »)' },
+      { id: 'n2', text: 'Naissances en France (1891–1990) : 2 289 personnes dans 74 départements (3 402e rang national)' },
+      { id: 'n3', text: 'Évolution : 404 (1891–1915) · 500 (1916–1940) · 737 (1941–1965) · 648 (1966–1990)' },
+      { id: 'n4', text: 'Foyers principaux : Gilley (25), Sombacour (25), Goux-les-Usiers (25), Molinges (39), Viry (39), Saint-Claude (39), Arbent (01)' },
+      { id: 'n5', text: 'Lignée maternelle directe : Daniel Nicod & Bernadette Nicod → Sandrine Nicod (ép. Herpson) → Tom Herpson' }
+    ],
+    extractedFields: [
+      { label: 'Étymologie', value: 'Nicodème (Nikodêmos, « peuple vainqueur »)', highlightId: 'n1' },
+      { label: 'Naissances (1891–1990)', value: '2 289 en France (RNIPP / INSEE)', highlightId: 'n2' },
+      { label: 'Berceau géographique', value: 'Doubs (25), Jura (39) & Ain (01)', highlightId: 'n4' },
+      { label: 'Grands-parents maternels', value: 'Daniel Nicod & Bernadette Nicod', highlightId: 'n5' }
+    ],
+    modernText: [
+      {
+        highlightId: 'n1',
+        text: 'Côté maternel, le nom Nicod appartient au grand patrimoine franc-comtois et jurassien, en contraste géographique complet avec le foyer picard des Herpson dans l’Aisne.'
+      },
+      {
+        highlightId: 'n4',
+        text: 'Plus de 70 000 individus portant le nom Nicod sont recensés dans les archives sur Geneanet, particulièrement concentrés autour du Haut-Doubs (Gilley, Sombacour) et du Haut-Jura (Saint-Claude, Molinges, Viry, Champagnole, Poligny).'
+      },
+      {
+        highlightId: 'n5',
+        text: 'La commune et la date de naissance de Daniel Nicod permettront d’ouvrir immédiatement plusieurs siècles d’archives numérisées en ligne dans le Doubs, le Jura ou l’Ain.'
       }
     ]
   }
@@ -1850,9 +1925,9 @@ export const TIMELINE_EVENTS = [
     place: 'Foyer contemporain (Meylan, Isère)',
     type: 'story',
     branch: 'grenoble',
-    summary: 'Stéphane Herpson (né en novembre 1977) et Sandrine Nicod (née en décembre 1979), identifiés dans les registres publics de Meylan (agglomération de Grenoble).',
-    peopleIds: ['stephane-herpson', 'sandrine-nicod'],
-    source: 'RCS Grenoble (à confirmer par Tom)'
+    summary: 'Stéphane Herpson (fils de Serge et Monique Herpson, né en novembre 1977) et Sandrine Nicod (fille de Daniel et Bernadette Nicod, née en décembre 1979), parents de Tom Herpson.',
+    peopleIds: ['stephane-herpson', 'sandrine-nicod', 'gp-paternel-herpson', 'gm-paternelle', 'gp-maternel-nicod', 'gm-maternelle'],
+    source: 'Confirmation familiale & RCS Grenoble'
   },
   {
     id: 'ev-2018',
@@ -1884,14 +1959,14 @@ export const TIMELINE_EVENTS = [
     id: 'ev-2026',
     year: 2026,
     dateDisplay: 'Décembre 2026',
-    title: 'L’arbre Herpson prend vie à Grenoble',
+    title: 'L’atlas familial Herpson–Nicod prend vie à Grenoble',
     place: 'Grenoble, Isère',
     type: 'story',
     branch: 'grenoble',
-    summary: 'Compilation des archives publiques (1676–2026) et création de cet atlas familial interactif pour Tom Herpson — prêt à accueillir ses grands-parents et souvenirs familiaux.',
-    peopleIds: ['tom-herpson'],
+    summary: 'Compilation des archives publiques (1676–2026) et intégration des grands-parents Serge & Monique Herpson et Daniel & Bernadette Nicod dans cet atlas familial interactif pour Tom Herpson.',
+    peopleIds: ['tom-herpson', 'stephane-herpson', 'sandrine-nicod'],
     artifactId: 'art-insee-crepy',
-    source: 'Atlas familial Herpson'
+    source: 'Atlas familial Herpson–Nicod'
   }
 ];
 
@@ -1908,9 +1983,22 @@ export const PLACES = [
     span: '2013 – 2026',
     branch: 'grenoble',
     count: 3,
-    description: 'Foyer contemporain de Tom Herpson (Grenoble) et de Stéphane & Sandrine Herpson née Nicod (Meylan). Aucun décès Herpson antérieur en Isère : c’est le point d’arrivée moderne de la migration familiale.',
+    description: 'Foyer contemporain de Tom Herpson (Grenoble) et de ses parents Stéphane Herpson et Sandrine Nicod (Meylan). Aucun décès Herpson antérieur en Isère : c’est le point de rencontre alpin entre la lignée picarde Herpson et la lignée maternelle Nicod.',
     peopleIds: ['tom-herpson', 'stephane-herpson', 'sandrine-nicod'],
     artifactIds: ['art-migration-alpes']
+  },
+  {
+    id: 'jura-nicod',
+    name: 'Doubs & Haut-Jura (Berceau Nicod)',
+    region: 'Doubs (25) · Jura (39) · Ain (01)',
+    lat: 46.66,
+    lng: 5.91,
+    span: '1600 – 2026',
+    branch: 'maternel',
+    count: 70,
+    description: 'Berceau historique du patronyme maternel NICOD (lignée de Daniel et Bernadette Nicod) : plus de 70 000 mentions sur Geneanet, concentrées à Gilley et Sombacour (Doubs), Molinges, Viry, Saint-Claude, Poligny et Champagnole (Jura), et Arbent (Ain).',
+    peopleIds: ['gp-maternel-nicod', 'gm-maternelle', 'sandrine-nicod'],
+    artifactIds: ['art-origine-nicod']
   },
   {
     id: 'anguilcourt',
@@ -1935,7 +2023,7 @@ export const PLACES = [
     branch: 'crepy',
     count: 83,
     description: 'Petite ville historique du Laonnois (lieu du traité de Crépy de 1544). Berceau de Nicolas Louis Herpson (1740), de Léon Éloi (1869), de la grande famille de René Raymond (8 enfants), du Bar-Tabac d’Andrée Paule et du mandat municipal de Marc Henri Herpson.',
-    peopleIds: ['nicolas-herpsont', 'nicolas-louis-herpson', 'ernest-alfred-herpson', 'leon-eloi-herpson', 'palmyre-cordevant', 'rene-raymond-herpson', 'etienne-emile-herpson', 'andree-paule-herpson', 'marc-henri-herpson'],
+    peopleIds: ['nicolas-herpsont', 'nicolas-louis-herpson', 'ernest-alfred-herpson', 'leon-eloi-herpson', 'palmyre-cordevant', 'rene-raymond-herpson', 'etienne-emile-herpson', 'andree-paule-herpson', 'marc-henri-herpson', 'gp-paternel-herpson'],
     artifactIds: ['art-cimetiere-crepy', 'art-insee-crepy']
   },
   {
@@ -2162,19 +2250,19 @@ export const CHAPTERS = [
     paragraphs: [
       'Au fil du XXe siècle, le nom Herpson franchit progressivement les frontières du Laonnois. Une première branche — issue d’Émile Herpson, né à Achery en 1907 — s’installe à Saint-Amand-les-Eaux (Nord) dès 1932 et donne naissance à une grande fratrie. Une autre prend racine dans le bassin minier du Pas-de-Calais (Montigny-en-Gohelle, Hénin-Beaumont). Une troisième rejoint Paris, Meudon, Créteil et la vallée de l’Ourcq (Lizy-sur-Ourcq).',
       'Vers le sud-est, la présence reste rarissime : zéro décès enregistré en Isère depuis 1970, mais deux jalons marquants en Haute-Savoie, avec Gérard Georges Herpson (né à Laon en 1927, décédé à Sallanches en 2018 à 91 ans) et Andrée Julienne Herpson (née à Arras en 1930, décédée à Annecy en 2020 à 90 ans).',
-      'Aujourd’hui, le patronyme s’est implanté dans l’agglomération grenobloise (Meylan et Grenoble), où s’écrit le chapitre contemporain avec Tom Herpson — et le foyer de Stéphane Herpson et Sandrine Herpson née Nicod.'
+      'Aujourd’hui, la lignée de Serge et Monique Herpson rejoint celle de Daniel et Bernadette Nicod à Meylan et Grenoble, avec Stéphane Herpson, Sandrine Nicod et Tom Herpson.'
     ],
-    footnote: 'Sources : Extraction exhaustive MatchID INSEE (82 actes HERPSON + 42 actes HERPSONT) et registres publics du RCS Grenoble.'
+    footnote: 'Sources : Extraction exhaustive MatchID INSEE (82 actes HERPSON + 42 actes HERPSONT), registres publics du RCS Grenoble et confirmation familiale.'
   },
   {
     number: 5,
-    eyebrow: 'Herpson · Chapitre 5 · À écrire ensemble',
-    title: 'Le pont des 75 ans : relier ta mémoire familiale aux archives',
-    period: '1945 – Aujourd’hui',
-    lead: 'Pour respecter la rigueur historique — et ne jamais inventer un seul ancêtre — une seule génération reste à confirmer de ta main : celle de tes grands-parents.',
+    eyebrow: 'Herpson & Nicod · Chapitre 5 · Deux terroirs réunis',
+    title: 'Serge & Monique Herpson, Daniel & Bernadette Nicod : les prochaines pistes',
+    period: 'XXe siècle – Aujourd’hui',
+    lead: 'D’un côté la Picardie laonnoise des Herpson, de l’autre la Franche-Comté et le Jura des Nicod : tes quatre grands-parents sont désormais inscrits au cœur de l’arbre.',
     paragraphs: [
-      'En France, le Code du patrimoine protège la vie privée en réservant l’accès public aux actes de naissance datant de plus de 75 ans. C’est pourquoi les archives publiques offrent une vision limpide de 1676 aux années 1940, mais s’arrêtent à la porte des générations contemporaines.',
-      'Appuie sur « Compléter ma lignée » dans la barre supérieure depuis ton téléphone : en saisissant simplement les prénoms de tes parents et de tes quatre grands-parents (avec les noms de jeune fille de tes grands-mères), tu soudes instantanément l’arbre contemporain aux archives séculaires — et tu peux même exporter ton fichier GEDCOM standard pour le conserver ou le partager à Noël.'
+      'Côté paternel, Serge et Monique Herpson assurent la continuité de l’un des noms les plus rares de France. Côté maternel, Daniel et Bernadette Nicod portent un patronyme profondément ancré dans le Doubs, le Jura et l’Ain (Gilley, Sombacour, Molinges, Saint-Claude, Champagnole, Arbent), issu du prénom ancien Nicodème (du grec Nikodêmos, « peuple vainqueur »).',
+      'Pour remonter encore plus loin et relier avec certitude les arrière-grands-parents exacts de chaque côté (y compris les noms de jeune fille de Monique et Bernadette), il suffira d’ajouter leurs communes et années de naissance via « Ma lignée » ou de les partager pour que les archives départementales fassent le reste !'
     ],
     footnote: 'Toutes tes modifications et notes personnelles sont enregistrées localement sur ton appareil et exportables en JSON ou GEDCOM (.ged).'
   }

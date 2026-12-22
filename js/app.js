@@ -16,7 +16,7 @@ import {
 } from './data.js';
 import { renderFanChart } from './fanChart.js';
 
-const STORAGE_KEY_OVERRIDES = 'herpson_family_overrides_v1';
+const STORAGE_KEY_OVERRIDES = 'herpson_family_overrides_v2';
 const STORAGE_KEY_NOTES = 'herpson_family_notes_v1';
 
 const state = {
@@ -790,11 +790,12 @@ function initOrRefreshMap() {
       maxZoom: 18
     }).addTo(state.map);
 
-    // Subtle migration trajectories (Aisne -> Nord, Aisne -> Paris, Aisne -> Alpes/Grenoble)
+    // Subtle migration trajectories (Aisne -> Nord, Aisne -> Paris, Aisne -> Alpes/Grenoble, Jura/Nicod -> Grenoble)
     const migrationArcs = [
       { coords: [[49.6033, 3.5139], [50.4478, 3.4281]], color: '#4B6C85' },
       { coords: [[49.6033, 3.5139], [48.8566, 2.3522]], color: '#4B6C85' },
-      { coords: [[49.5641, 3.6243], [45.9369, 6.6308], [45.198, 5.764]], color: '#9C5E63' }
+      { coords: [[49.5641, 3.6243], [45.9369, 6.6308], [45.198, 5.764]], color: '#9C5E63' },
+      { coords: [[46.66, 5.91], [45.198, 5.764]], color: '#7C6C8A' }
     ];
 
     migrationArcs.forEach((arc) => {
