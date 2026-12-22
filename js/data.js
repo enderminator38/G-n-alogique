@@ -1937,19 +1937,19 @@ export const ARTIFACTS = [
     branch: 'crepy',
     peopleIds: ['roger-herpson', 'gp-paternel-herpson'],
     stamp: 'INSEE MATCHID · ACTE N°421 · VINCENNES (94)',
-    manuscriptHeader: 'Seule correspondance « Roger HERPSON » dans les 82 actes INSEE français (1970–2026)',
+    manuscriptHeader: 'Correspondance « Roger HERPSON » + noyau Val-de-Marne (94) & La Fère (02)',
     manuscriptLines: [
-      { id: 'r1', text: 'Nom & prénoms : HERPSON Roger Paul (sexe masculin)' },
-      { id: 'r2', text: 'Naissance : 3 juin 1913 à La Fère, Aisne (code INSEE 02304)' },
-      { id: 'r3', text: 'Décès : 11 décembre 1978 à Vincennes, Val-de-Marne (94080), âgé de 65 ans — Acte n°421' },
-      { id: 'r4', text: 'Proximité géographique : La Fère est à 5 km de Versigny, 7 km d’Anguilcourt-le-Sart, 10 km de Fourdrain et 12 km de Crépy' },
-      { id: 'r5', text: 'Indice collatéral : HERPSON Claude Roger Paul, né le 02/02/1934 à Travecy (02, à 2 km de La Fère), décédé le 28/11/1990 à Rouen (76)' }
+      { id: 'r1', text: 'Nom & prénoms : HERPSON Roger Paul — seul Roger parmi les 82 actes INSEE français (1970–2026)' },
+      { id: 'r2', text: 'Naissance : 3 juin 1913 à La Fère, Aisne (02304) — acte de naissance > 100 ans, public aux AD02' },
+      { id: 'r3', text: 'Décès : 11 décembre 1978 à Vincennes, Val-de-Marne (94080), 65 ans — Acte n°421' },
+      { id: 'r4', text: '7 actes HERPSON en Val-de-Marne (2e dépt de France) : Vincennes (Roger 1913), Villecresnes (Jacques 1909), Villeneuve-St-Georges (Raymond 1930), Créteil (Adonis 1903 & Gérard 1962), Boissy-St-Léger (Marie 1894), Kremlin-Bicêtre (Micheline 1925)' },
+      { id: 'r5', text: 'Noyau voisin de La Fère : Travecy (Claude Roger Paul 1934–1990) & Monceau-lès-Leups (11e nom le plus porté du village selon INSEE/GeneBase : 7 décès)' }
     ],
     extractedFields: [
       { label: 'Identité INSEE', value: 'Roger Paul HERPSON', highlightId: 'r1' },
       { label: 'Naissance', value: '3 juin 1913 · La Fère (Aisne, 02)', highlightId: 'r2' },
       { label: 'Décès', value: '11 déc. 1978 · Vincennes (94) · 65 ans', highlightId: 'r3' },
-      { label: 'Lien vers 1676', value: 'Acte de naissance 1913 public (> 100 ans) à La Fère', highlightId: 'r4' }
+      { label: 'Pôle Val-de-Marne', value: '7 actes INSEE (Aisne → 94)', highlightId: 'r4' }
     ],
     modernText: [
       {
@@ -1957,54 +1957,54 @@ export const ARTIFACTS = [
         text: 'Parmi les 82 actes officiels de décès du patronyme HERPSON enregistrés en France depuis 1970, un seul homme porte le prénom usuel Roger : Roger Paul HERPSON.'
       },
       {
-        highlightId: 'r2',
-        text: 'Sa naissance à La Fère (Aisne) le 3 juin 1913 situe directement cette lignée au cœur du triangle historique Versigny – Anguilcourt-le-Sart – Fourdrain – Crépy-en-Laonnois.'
+        highlightId: 'r4',
+        text: 'Le Val-de-Marne (94) est le 2e département le plus représenté pour les décès de branches issues de l’Aisne : 5 des 7 défunts du 94 sont nés dans un rayon de 12 km autour de La Fère (La Fère, Fourdrain, Crépy, Rogécourt).'
       },
       {
-        highlightId: 'r4',
-        text: 'Une fois confirmé par la famille qu’il s’agit bien de l’époux de Paulette († juillet 2009), une simple lecture de son acte de naissance public de 1913 à La Fère donnera le nom de ses parents et soudera tout l’arbre personnel jusqu’à 1676.'
+        highlightId: 'r5',
+        text: 'Juste à côté de La Fère, Travecy (Claude Roger Paul, 1934–1990) et Monceau-lès-Leups (où HERPSON est le 11e patronyme le plus représenté du fichier INSEE !) confirment la concentration exceptionnelle de cette lignée.'
       }
     ]
   },
   {
     id: 'art-origine-silvestri',
-    title: 'Origine et présence du patronyme SILVESTRI & prénom Espedito',
-    shortTitle: 'Étude patronymique · SILVESTRI',
+    title: 'Découverte : une famille SILVESTRI à Crépy (02) dès 1922 !',
+    shortTitle: 'Piste majeure · SILVESTRI (02)',
     year: 1990,
-    dateDisplay: 'XIXe – XXIe s.',
-    place: 'Italie → France (Isère 38, Val-de-Marne 94, Aisne 02)',
+    dateDisplay: '1922 – 2016',
+    place: 'Crépy-en-Laonnois (02) · Italie → France',
     category: 'Registre INSEE',
-    archiveRef: 'RNIPP INSEE / Filae & Fichier des décès MatchID (435 actes)',
-    externalUrl: 'https://www.acte-deces.fr/recherche-deces-famille-silvestri',
+    archiveRef: 'INSEE MatchID (435 actes) & Cimetière Notre-Dame de Crépy (Généalogie Aisne)',
+    externalUrl: 'https://www.genealogie-aisne.com/cimetieres/fiche226/',
     branch: 'silvestri',
     peopleIds: ['espedito-silvestri', 'gm-paternelle'],
-    stamp: 'ITALIE · RNIPP · INSEE · SILVESTRI',
-    manuscriptHeader: 'Lignée italienne de Monique Silvestri (ép. Herpson) et Espedito Silvestri',
+    stamp: 'CRÉPY (02) · SILVESTRI · INSEE & CIMETIÈRE',
+    manuscriptHeader: 'Double trace SILVESTRI dans le même village que les HERPSON : Crépy (02, 1 860 hab.)',
     manuscriptLines: [
-      { id: 's1', text: 'Patronyme SILVESTRI : nom italien et corse issu du latin Silvester (« habitant de la forêt »)' },
-      { id: 's2', text: 'Prénom Espedito : forme italienne de Saint Expédit (Sant’Espedito), répandu notamment en Italie du Sud (Campanie)' },
-      { id: 's3', text: 'Présence en France (RNIPP 1891–1990) : 958 naissances dans 62 départements (9 473e rang national)' },
-      { id: 's4', text: 'Fichier des décès INSEE (1970–2026) : 435 décès SILVESTRI (dont 11 en Isère, 8 en Val-de-Marne et 2 à Crépy dans l’Aisne)' },
-      { id: 's5', text: 'Aucun décès français sous le prénom Espedito après 1970 → décès probable avant 1970, en Italie, ou prénom francisé' }
+      { id: 's1', text: 'Laurence Louise SILVESTRI : née le 13 août 1922 à Crépy (02), décédée le 22 octobre 2013 à Laon (02) à 91 ans — acte n°475 (unique décès Silvestri de toute l’Aisne !)' },
+      { id: 's2', text: 'Jean Claude SILVESTRI : né le 2 décembre 1931 à Crépy (02), décédé le 15 novembre 2016 à Rethel (08) à 84 ans — acte n°224' },
+      { id: 's3', text: 'Cimetière Notre-Dame de Crépy (le même que René, Andrée, Marc & Rémi HERPSON) : concessions « Famille BIENAIMÉ — SILVESTRI » et « Famille POUCH — SYLVESTRI »' },
+      { id: 's4', text: 'Patronyme italien & prénom Espedito (Sant’Espedito) : 958 naissances en France (1891–1990), 435 décès INSEE (11 en Isère, 8 en Val-de-Marne)' },
+      { id: 's5', text: 'Piste clé : vérifier l’acte de naissance public de 1922 à Crépy (02) pour savoir si le père de Laurence Louise & Jean Claude est Espedito Silvestri !' }
     ],
     extractedFields: [
-      { label: 'Étymologie', value: 'Latin Silvester (« de la forêt ») · Italie', highlightId: 's1' },
-      { label: 'Prénom Espedito', value: 'Sant’Espedito (Italie, surtout Sud / Campanie)', highlightId: 's2' },
-      { label: 'Naissances France', value: '958 (1891–1990) · 435 décès INSEE', highlightId: 's3' },
-      { label: 'Prochaine étape', value: 'Commune italienne → registres Antenati en ligne', highlightId: 's5' }
+      { label: 'Crépy (02) — 1922', value: 'Laurence Louise SILVESTRI (1922–2013)', highlightId: 's1' },
+      { label: 'Crépy (02) — 1931', value: 'Jean Claude SILVESTRI (1931–2016)', highlightId: 's2' },
+      { label: 'Cimetière Notre-Dame', value: 'BIENAIMÉ–SILVESTRI & POUCH–SYLVESTRI', highlightId: 's3' },
+      { label: 'Étymologie & origine', value: 'Italie · Sant’Espedito (Campanie / Sud)', highlightId: 's4' }
     ],
     modernText: [
       {
         highlightId: 's1',
-        text: 'Le nom Silvestri ouvre une troisième grande racine géographique dans l’arbre de Tom : l’Italie, aux côtés de la Picardie (Herpson) et de la Franche-Comté (Nicod).'
+        text: 'Découverte statistiquement saisissante : dans le petit village de Crépy-en-Laonnois (1 860 habitants), exactement le berceau des Herpson, une famille italienne Silvestri était déjà implantée dès 1922.'
       },
       {
-        highlightId: 's2',
-        text: 'Le prénom Espedito est un marqueur culturel très fort d’origine italienne. Son absence du fichier INSEE français des décès (qui commence en 1970) indique soit un décès antérieur à 1970, soit un décès survenu en Italie, soit une francisation sur les registres français.'
+        highlightId: 's3',
+        text: 'Au cimetière Notre-Dame de Crépy — où reposent six membres de la famille Herpson — figurent aussi les concessions « Famille BIENAIMÉ — SILVESTRI » et « Famille POUCH — SYLVESTRI ».'
       },
       {
         highlightId: 's5',
-        text: 'Dès que la région ou la commune italienne d’origine d’Espedito Silvestri sera connue, le portail public italien Antenati (Archivi di Stato) permettra de remonter ses actes civils du XIXe siècle.'
+        text: 'Hypothèse majeure à vérifier : les actes de naissance de Crépy (1922 pour Laurence Louise, 1931 pour Jean Claude) diront si Espedito Silvestri appartenait à cette même famille qui aurait croisé les Herpson dès l’Aisne.'
       }
     ]
   }

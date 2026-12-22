@@ -13,8 +13,8 @@ import {
   DEMOGRAPHICS,
   INSEE_REGISTER_SAMPLE,
   CHAPTERS
-} from './data.js?v=7';
-import { renderFanChart } from './fanChart.js?v=7';
+} from './data.js?v=8';
+import { renderFanChart } from './fanChart.js?v=8';
 
 const STORAGE_KEY_OVERRIDES = 'herpson_family_overrides_v4';
 const STORAGE_KEY_NOTES = 'herpson_family_notes_v1';
