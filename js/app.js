@@ -13,23 +13,23 @@ import {
   DEMOGRAPHICS,
   INSEE_REGISTER_SAMPLE,
   CHAPTERS
-} from './data.js?v=3';
-import { renderFanChart } from './fanChart.js?v=3';
+} from './data.js?v=4';
+import { renderFanChart } from './fanChart.js?v=4';
 
-const STORAGE_KEY_OVERRIDES = 'herpson_family_overrides_v2';
+const STORAGE_KEY_OVERRIDES = 'herpson_family_overrides_v3';
 const STORAGE_KEY_NOTES = 'herpson_family_notes_v1';
 
 const state = {
   view: 'tree',
   treeMode: 'fan',
-  maxGenerations: 10,
+  maxGenerations: 4,
   transform: { x: 0, y: 0, scale: 1 },
   selectedPersonId: null,
   drawerTab: 'story',
   artifactCategory: 'Tous',
   tlFilter: 'all',
   tlBranch: 'all',
-  selectedPlaceId: 'crepy',
+  selectedPlaceId: 'grenoble',
   activeArtifactId: null,
   activeHighlightId: null,
   map: null,
@@ -174,59 +174,105 @@ function renderTreeView() {
 
 function renderLegend() {
   const legend = document.getElementById('fan-legend');
-  legend.innerHTML = Object.values(BRANCH_META)
-    .map(
-      (b) => `
-      <span class="legend-item">
-        <span class="legend-swatch" style="background:${b.color}"></span>
-        <span>${escapeHtml(b.shortLabel)}</span>
-      </span>`
-    )
-    .join('');
+  legend.innerHTML = `
+    <span class="legend-item">
+      <span class="legend-swatch" style="background:#DFCEBC;border:1px solid #8B6B4F"></span>
+      <span>Côté paternel · Herpson (confirmé)</span>
+    </span>
+    <span class="legend-item">
+      <span class="legend-swatch" style="background:#DED3E8;border:1px solid #7C6C8A"></span>
+      <span>Côté maternel · Nicod (confirmé)</span>
+    </span>
+    <span class="legend-item">
+      <span class="legend-swatch" style="background:#F7F3EC;border:1px dashed #8C857B"></span>
+      <span>Arrière-grands-parents (à identifier)</span>
+    </span>
+  `;
 }
 
 function renderBranchesDirectory() {
   const container = document.getElementById('branches-stage');
-  const order = ['grenoble', 'crepy', 'anguilcourt', 'nord', 'maternel'];
+  const confirmedIds = [
+    'tom-herpson',
+    'stephane-herpson',
+    'sandrine-nicod',
+    'gp-paternel-herpson',
+    'gm-paternelle',
+    'gp-maternel-nicod',
+    'gm-maternelle'
+  ];
+  const confirmedSet = new Set(confirmedIds);
+  const confirmedMembers = confirmedIds.map((id) => getPerson(id)).filter(Boolean);
 
-  container.innerHTML = order
+  const renderCard = (p) => {
+    const dates = [p.birthDate, p.deathDate].filter(Boolean).join(' – ');
+    return `
+      <button class="person-card" data-person-id="${p.id}" type="button">
+        <div class="person-card-top">
+          <span class="person-card-name">${escapeHtml(p.firstName)} ${escapeHtml(p.lastName)}</span>
+          <span class="status-tag ${p.status}">${statusLabel(p.status)}</span>
+        </div>
+        <div class="person-card-dates">${escapeHtml(dates || 'Dates à renseigner')}</div>
+        <div class="person-card-place">${escapeHtml(p.birthPlace || '')}</div>
+        ${p.occupation ? `<div class="person-card-occ">${escapeHtml(p.occupation)}</div>` : ''}
+      </button>`;
+  };
+
+  const confirmedSection = `
+    <section class="branch-group">
+      <div class="branch-group-header">
+        <span class="legend-swatch" style="background:#4F745A;width:12px;height:12px"></span>
+        <div>
+          <h2>Ma famille confirmée (3 générations · 100 % sûr)</h2>
+          <p class="branch-group-desc">Les 7 personnes directement confirmées : toi (Tom), tes parents (Stéphane &amp; Sandrine) et tes 4 grands-parents (Serge &amp; Monique Herpson, Daniel &amp; Bernadette Nicod).</p>
+        </div>
+      </div>
+      <div class="people-grid">
+        ${confirmedMembers.map(renderCard).join('')}
+      </div>
+    </section>
+  `;
+
+  const disclaimerBox = `
+    <div class="bridge-banner" style="margin: 8px 0 24px">
+      <div class="bridge-banner-copy">
+        <strong>Important — Pistes d’archives non encore reliées :</strong> les familles ci-dessous existent réellement dans les archives françaises (1676–2026) et portent le nom ultra-rare <em>Herpson / Herpsont</em> (197 naissances en France en 100 ans). <strong>Elles ne sont pas encore prouvées comme tes ancêtres directs</strong> tant qu’on n’a pas trouvé les parents exacts de <strong>Serge Herpson</strong>.
+      </div>
+    </div>
+  `;
+
+  const archivalOrder = ['crepy', 'anguilcourt', 'nord', 'grenoble'];
+  const archivalSections = archivalOrder
     .map((branchKey) => {
       const meta = BRANCH_META[branchKey];
       const members = state.people
-        .filter((p) => p.branch === branchKey)
-        .sort((a, b) => (a.generation || 99) - (b.generation || 99));
+        .filter((p) => p.branch === branchKey && !confirmedSet.has(p.id))
+        .sort((a, b) => (a.birthYear || 9999) - (b.birthYear || 9999));
 
       if (!members.length) return '';
+
+      const title =
+        branchKey === 'grenoble'
+          ? 'Piste alpine · Aisne → Haute-Savoie (XXe s.)'
+          : `Piste d’archives · ${meta.label}`;
 
       return `
         <section class="branch-group">
           <div class="branch-group-header">
             <span class="legend-swatch" style="background:${meta.color};width:12px;height:12px"></span>
             <div>
-              <h2>${escapeHtml(meta.label)}</h2>
+              <h2>${escapeHtml(title)}</h2>
               <p class="branch-group-desc">${escapeHtml(meta.description)}</p>
             </div>
           </div>
           <div class="people-grid">
-            ${members
-              .map((p) => {
-                const dates = [p.birthDate, p.deathDate].filter(Boolean).join(' – ');
-                return `
-                  <button class="person-card" data-person-id="${p.id}" type="button">
-                    <div class="person-card-top">
-                      <span class="person-card-name">${escapeHtml(p.firstName)} ${escapeHtml(p.lastName)}</span>
-                      <span class="status-tag ${p.status}">${statusLabel(p.status)}</span>
-                    </div>
-                    <div class="person-card-dates">${escapeHtml(dates || 'Dates à renseigner')}</div>
-                    <div class="person-card-place">${escapeHtml(p.birthPlace || '')}</div>
-                    ${p.occupation ? `<div class="person-card-occ">${escapeHtml(p.occupation)}</div>` : ''}
-                  </button>`;
-              })
-              .join('')}
+            ${members.map(renderCard).join('')}
           </div>
         </section>`;
     })
     .join('');
+
+  container.innerHTML = confirmedSection + disclaimerBox + archivalSections;
 
   container.querySelectorAll('.person-card').forEach((btn) => {
     btn.addEventListener('click', () => openPersonDrawer(btn.dataset.personId));
@@ -874,7 +920,10 @@ function renderPlaceSidebar(placeId) {
     <p class="place-region">${escapeHtml(place.region)} · ${place.count} mention${place.count > 1 ? 's' : ''}</p>
     <p class="place-desc">${escapeHtml(place.description)}</p>
 
-    <div class="sidebar-section-title">Personnes &amp; lignées associées (${people.length})</div>
+    ${
+      people.length
+        ? `
+    <div class="sidebar-section-title">Personnes associées (${people.length})</div>
     <div class="place-people-list">
       ${people
         .map(
@@ -888,7 +937,9 @@ function renderPlaceSidebar(placeId) {
           </button>`
         )
         .join('')}
-    </div>
+    </div>`
+        : `<p class="muted-copy" style="margin-bottom:14px">Simple piste patronymique — aucun membre de ta famille n’est encore rattaché par acte à ce lieu.</p>`
+    }
 
     ${
       docs.length
